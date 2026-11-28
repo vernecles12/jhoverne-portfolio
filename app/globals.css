@@ -1914,6 +1914,48 @@ button:focus-visible {
   }
 }
 
+/* Keep project and form controls legible on dark surfaces. */
+.site-shell[data-theme="dark"] .case-study-link.project-action-button {
+  color: #f3f7ef;
+  border-color: #a6c66d;
+  background: #26352b;
+}
+.site-shell[data-theme="dark"] .case-study-link.project-action-button strong { color: inherit; }
+.site-shell[data-theme="dark"] .case-study-link.project-action-button:hover {
+  color: #101b18;
+  border-color: #e4ff94;
+  background: #d7fb68;
+}
+.site-shell[data-theme="dark"] .recruiter-project-action {
+  color: #f3f7ef;
+  border-color: #a6c66d;
+  background: #26352b;
+}
+.site-shell[data-theme="dark"] .recruiter-project-action:hover {
+  color: #101b18;
+  border-color: #e4ff94;
+  background: #d7fb68;
+}
+.site-shell[data-theme="dark"] .button-secondary,
+.site-shell[data-theme="dark"] .button-outline {
+  color: #f3f7ef;
+  border-color: #a6c66d;
+  background: #26352b;
+}
+.site-shell[data-theme="dark"] .button-secondary:hover,
+.site-shell[data-theme="dark"] .button-outline:hover {
+  color: #101b18;
+  border-color: #e4ff94;
+  background: #d7fb68;
+}
+.site-shell[data-theme="dark"] .objective-section {
+  background: #1b241e;
+  color: #eef2ef;
+}
+.site-shell[data-theme="dark"] .objective-section .section-index { color: #b4c0b6; }
+.site-shell[data-theme="dark"] .objective-quote { color: #eef2ef; }
+.site-shell[data-theme="dark"] .objective-note { color: #bfd092; }
+
 /* Consistent project links, live-site captures, and readable case-study pages. */
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .project-actions-recruiter { margin-top: auto; padding-top: 16px; }
