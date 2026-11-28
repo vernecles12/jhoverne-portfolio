@@ -173,7 +173,7 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 .education-layout h2 em { color: #788c60; }
 .education-card { background: #e7e9df; padding: 26px 30px 28px; min-height: 285px; position: relative; overflow: hidden; }
 .education-card-top { display: flex; justify-content: space-between; color: #79857b; font: 9px var(--mono); letter-spacing: 1px; position: relative; z-index: 1; }
-.education-monogram { position: absolute; top: 37px; right: 21px; color: rgba(20,37,31,.08); font: 800 82px var(--display); letter-spacing: -8px; }
+.education-monogram { position: absolute; top: 37px; right: 21px; color: rgba(20,37,31,.12); font: 800 82px var(--display); letter-spacing: -8px; }
 .education-card h3 { position: relative; z-index: 1; max-width: 330px; font: 700 21px/1.25 var(--display); letter-spacing: -.8px; margin: 74px 0 9px; }
 .education-card p { position: relative; z-index: 1; color: #65716a; font-size: 12px; margin: 0; }
 .education-location { display: flex; align-items: center; gap: 10px; position: absolute; bottom: 25px; color: #56645a; font: 10px var(--mono); }
@@ -1748,6 +1748,7 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .contact-item { border-color: var(--line); }
 .site-shell[data-theme="dark"] .education-card,
 .site-shell[data-theme="dark"] .certificate-card { background: var(--theme-surface); }
+.site-shell[data-theme="dark"] .education-monogram { color: #536a48; }
 .site-shell[data-theme="dark"] .text-link { color: var(--theme-text); border-color: #849386; }
 .site-shell[data-theme="dark"] .footer-brand,
 .site-shell[data-theme="dark"] .back-to-top { color: var(--theme-text); }
