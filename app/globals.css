@@ -1968,7 +1968,7 @@ button:focus-visible {
 }
 .flowers-bloom-screenshots figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); background: #e9ede4; }
 .flowers-bloom-screenshots img { display: block; width: 100%; height: auto; object-fit: contain; object-position: top center; }
-.recruiter-flower-home { height: 225px; object-fit: cover; object-position: top center; }
+.recruiter-flower-home { object-fit: cover; object-position: top center; }
 .flowers-bloom-screenshots figcaption { padding: 11px 13px; color: #526158; font: 10px var(--mono); letter-spacing: .55px; }
 
 .case-study-page { min-height: 100vh; padding: 0 28px 90px; background: #f3f3ed; color: #101b18; }
@@ -2020,7 +2020,6 @@ button:focus-visible {
 
 @media (max-width: 760px) {
   .flowers-bloom-screenshots, .case-study-screenshot-grid { grid-template-columns: 1fr; gap: 11px; }
-  .recruiter-flower-home { height: 210px; }
   .case-study-page { padding: 0 18px 60px; }
   .case-study-header { min-height: 65px; }
   .case-study-brand span { display: none; }
