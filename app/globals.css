@@ -1969,17 +1969,17 @@ button:focus-visible {
 .selected-thesis-caption h3 { font-size: clamp(25px, 3vw, 38px); }
 @media (max-width: 1050px) {
   .design-caption { grid-template-columns: minmax(145px, .8fr) minmax(0, 1.5fr); gap: 14px 24px; }
-  .design-caption > span,
-  .design-caption > h3 { grid-column: 1; }
-  .design-caption > p,
-  .design-caption > .project-actions { grid-column: 2; }
+  .design-caption > div:first-child > span { grid-column: 1; grid-row: 1; }
+  .design-caption > div:first-child > h3 { grid-column: 1; grid-row: 2; }
+  .design-caption .design-project-copy > p { grid-column: 2; grid-row: 1; }
+  .design-caption .design-project-copy > .project-actions { grid-column: 2; grid-row: 2; }
 }
 @media (max-width: 760px) {
   .design-caption { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .design-caption > span,
-  .design-caption > h3,
-  .design-caption > p,
-  .design-caption > .project-actions { grid-column: 1; }
+  .design-caption > div:first-child > span { grid-column: 1; grid-row: 1; }
+  .design-caption > div:first-child > h3 { grid-column: 1; grid-row: 2; }
+  .design-caption .design-project-copy > p { grid-column: 1; grid-row: 3; }
+  .design-caption .design-project-copy > .project-actions { grid-column: 1; grid-row: 4; }
   .design-caption .project-actions { flex-wrap: wrap; }
 }
 
