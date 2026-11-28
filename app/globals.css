@@ -1858,3 +1858,135 @@ button:focus-visible {
   .recruiter-skill-logo { width: 34px; height: 34px; flex-basis: 34px; }
   .recruiter-skill-name { max-width: 76px; font-size: 8px; }
 }
+
+/* Keep mobile navigation actions in separate rows in both portfolio views. */
+@media (max-width: 900px) {
+  .site-header,
+  .recruiter-header { min-width: 0; gap: 10px; }
+  .site-header .brand,
+  .recruiter-header .brand { min-width: 0; flex: 0 1 auto; }
+  .mobile-menu,
+  .recruiter-mobile-menu { flex: 0 0 auto; margin-left: auto; }
+  .mobile-menu > nav,
+  .recruiter-mobile-menu > nav {
+    z-index: 20;
+    width: min(340px, calc(100vw - 24px));
+    padding: 14px;
+  }
+  .mobile-menu-actions,
+  .mobile-menu .mobile-menu-actions,
+  .recruiter-mobile-menu .mobile-menu-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .mobile-menu-actions .header-cta,
+  .recruiter-mobile-menu .mobile-menu-actions .header-cta,
+  .mobile-menu-actions .view-mode-switch,
+  .mobile-menu .mobile-menu-actions .view-mode-switch,
+  .recruiter-mobile-menu .mobile-menu-actions .view-mode-switch {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .mobile-menu-actions .view-mode-switch,
+  .recruiter-mobile-menu .mobile-menu-actions .view-mode-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    box-sizing: border-box;
+  }
+  .mobile-menu-actions .view-mode-button,
+  .mobile-menu .mobile-menu-actions .view-mode-button,
+  .recruiter-mobile-menu .mobile-menu-actions .view-mode-button {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 7px;
+    gap: 6px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+
+/* Consistent project links, live-site captures, and readable case-study pages. */
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.project-actions-recruiter { margin-top: auto; padding-top: 16px; }
+.project-actions-recruiter .case-study-link.project-action-button { min-height: 36px; margin-top: 0; padding: 0 11px; font-size: 9px; }
+.flowers-bloom-screenshots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 26px;
+}
+.flowers-bloom-screenshots figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); background: #e9ede4; }
+.flowers-bloom-screenshots img { display: block; width: 100%; height: auto; object-fit: contain; object-position: top center; }
+.recruiter-flower-home { height: 225px; object-fit: cover; object-position: top center; }
+.flowers-bloom-screenshots figcaption { padding: 11px 13px; color: #526158; font: 10px var(--mono); letter-spacing: .55px; }
+
+.case-study-page { min-height: 100vh; padding: 0 28px 90px; background: #f3f3ed; color: #101b18; }
+.case-study-header {
+  width: min(1120px, 100%);
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(16, 27, 24, .15);
+  font-size: 12px;
+}
+.case-study-home { color: #59665e; }
+.case-study-home:hover { color: #202f26; }
+.case-study-brand { display: flex; align-items: center; gap: 9px; font: 700 13px var(--mono); }
+.case-study-brand span { color: #65716c; font: 11px var(--sans); }
+.case-study-content { width: min(980px, 100%); margin: 74px auto 0; }
+.case-study-eyebrow { margin: 0 0 13px; color: #74806f; font: 10px var(--mono); letter-spacing: 1.15px; text-transform: uppercase; }
+.case-study-content > h1 { margin: 0; font: 600 clamp(43px, 8vw, 84px)/.98 var(--display); letter-spacing: -.055em; }
+.case-study-intro { max-width: 680px; margin: 24px 0 0; color: #59665e; font-size: 17px; line-height: 1.75; }
+.case-study-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.case-study-actions a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 17px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.case-study-primary { background: #14251f; color: #fbfcf8; }
+.case-study-primary:hover { background: #263b32; }
+.case-study-secondary { border: 1px solid rgba(16, 27, 24, .24); color: #39463d; }
+.case-study-secondary:hover { border-color: #637b50; background: #e8eddf; }
+.case-study-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 54px 0 0; padding: 22px 0; border-top: 1px solid rgba(16, 27, 24, .18); border-bottom: 1px solid rgba(16, 27, 24, .18); }
+.case-study-facts div { display: grid; gap: 8px; }
+.case-study-facts span { color: #74806f; font: 9px var(--mono); letter-spacing: 1px; }
+.case-study-facts strong { font-size: 13px; font-weight: 600; }
+.case-study-narrative { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; margin-top: 49px; }
+.case-study-narrative section > p:last-child { margin: 0; color: #59665e; font-size: 14px; line-height: 1.85; }
+.case-study-highlights { margin-top: 52px; }
+.case-study-highlights h2, .case-study-stack h2, .case-study-screenshots h2 { margin: 0; font: 600 clamp(26px, 4vw, 36px)/1.1 var(--display); letter-spacing: -.04em; }
+.case-study-highlights ul { display: grid; gap: 12px; margin: 22px 0 0; padding-left: 20px; color: #59665e; font-size: 13px; line-height: 1.7; }
+.case-study-stack { display: grid; grid-template-columns: minmax(200px, .75fr) 1.25fr; align-items: start; gap: 16px 34px; margin-top: 52px; padding: 28px 0; border-top: 1px solid rgba(16, 27, 24, .18); border-bottom: 1px solid rgba(16, 27, 24, .18); }
+.case-study-stack .case-study-eyebrow { margin-bottom: 12px; }
+.case-study-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.case-study-tags span { padding: 9px 11px; border: 1px solid rgba(120, 140, 96, .48); border-radius: 999px; background: #e8eddf; color: #344b29; font-size: 11px; }
+.case-study-data-note { grid-column: 2; margin: 0; color: #74806f; font-size: 11px; line-height: 1.7; }
+.case-study-screenshots { margin-top: 58px; }
+.case-study-screenshot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 23px; }
+.case-study-screenshot-grid figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid rgba(16, 27, 24, .15); background: #e9ede4; }
+.case-study-screenshot-grid img { display: block; width: 100%; height: auto; object-fit: contain; object-position: top center; }
+.case-study-screenshot-grid figcaption { padding: 10px 12px; color: #526158; font: 10px var(--mono); }
+.case-study-screenshots > .case-study-data-note { margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .flowers-bloom-screenshots, .case-study-screenshot-grid { grid-template-columns: 1fr; gap: 11px; }
+  .recruiter-flower-home { height: 210px; }
+  .case-study-page { padding: 0 18px 60px; }
+  .case-study-header { min-height: 65px; }
+  .case-study-brand span { display: none; }
+  .case-study-content { margin-top: 48px; }
+  .case-study-intro { font-size: 15px; }
+  .case-study-facts, .case-study-narrative { grid-template-columns: 1fr; gap: 17px; }
+  .case-study-facts { margin-top: 37px; }
+  .case-study-narrative { margin-top: 36px; }
+  .case-study-stack { grid-template-columns: 1fr; gap: 17px; margin-top: 39px; }
+  .case-study-data-note { grid-column: 1; }
+}

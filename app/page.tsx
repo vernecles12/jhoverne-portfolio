@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getCaseStudyProject } from "./case-studies/projects";
 
 const skillGroups = [
 	{
@@ -119,6 +120,38 @@ function ArrowUpRight() {
 		<svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">
 			<path d="M5 15 15 5M6 5h9v9" />
 		</svg>
+	);
+}
+
+function ProjectActions({ slug, recruiter = false }: { slug: string; recruiter?: boolean }) {
+	const project = getCaseStudyProject(slug);
+	if (!project) return null;
+
+	return (
+		<div className={`project-actions ${recruiter ? "project-actions-recruiter" : ""}`}>
+			<a className="case-study-link project-action-button" href={`/case-studies/${project.slug}`}>
+				<strong>View Case Study <ArrowUpRight /></strong>
+			</a>
+			<a className="case-study-link project-action-button live-website-link" href={project.liveHref} target="_blank" rel="noreferrer">
+				<strong>{project.liveLabel} <ArrowUpRight /></strong>
+			</a>
+		</div>
+	);
+}
+
+function FlowersBloomScreenshots() {
+	const screenshots = getCaseStudyProject("flowers-and-bloom")?.screenshots;
+	if (!screenshots) return null;
+
+	return (
+		<div className="flowers-bloom-screenshots" aria-label="Flowers and Bloom website screenshots">
+			{screenshots.map((screenshot) => (
+				<figure key={screenshot.src}>
+					<img src={screenshot.src} alt={screenshot.alt} width="1600" height="1200" loading="lazy" />
+					<figcaption>{screenshot.label}</figcaption>
+				</figure>
+			))}
+		</div>
 	);
 }
 
@@ -365,7 +398,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 							<span className="recruiter-project-label">THESIS PLATFORM / 2026</span>
 							<h3>CAVITE MotoTech</h3>
 							<p>A motorcycle parts and repair platform that helps Cavite riders find parts, compare services, and connect with local workshops.</p>
-							<a className="recruiter-project-action" href="https://cavitemototech.ogm1.com/#/" target="_blank" rel="noreferrer">Live Website <ArrowUpRight /></a>
+							<ProjectActions slug="cavite-mototech" recruiter />
 						</div>
 					</article>
 				</div>
@@ -376,12 +409,21 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 				</div>
 				<div className="recruiter-project-grid recruiter-personal-grid">
 					<article className="recruiter-project-card">
+						<img className="recruiter-project-image recruiter-flower-home" src="/flowers-and-bloom/01-landing.png" alt="Flowers and Bloom home page" width="1600" height="1200" loading="lazy" />
+						<div className="recruiter-project-copy">
+							<span className="recruiter-project-label">PERSONAL PROJECT / FULL-STACK</span>
+							<h3>Flowers &amp; Bloom</h3>
+							<p>A PHP flower shop with bouquet discovery, customer accounts, cart and checkout, plus private staff tools for orders and inventory.</p>
+							<ProjectActions slug="flowers-and-bloom" recruiter />
+						</div>
+					</article>
+					<article className="recruiter-project-card">
 						<img className="recruiter-project-image" src="/recruiter-images/j-clothes-landing.png" alt="J Clothes landing page" width="1031" height="591" loading="lazy" />
 						<div className="recruiter-project-copy">
 							<span className="recruiter-project-label">PERSONAL PROJECT / FULL-STACK</span>
 							<h3>J Clothes</h3>
 							<p>I built J Clothes as a PHP-powered online store with product browsing, a shopping bag, customer accounts, and a responsive layout.</p>
-							<a className="recruiter-project-action" href="https://j-clothes-php-shop.vercel.app" target="_blank" rel="noreferrer">Live Website <ArrowUpRight /></a>
+							<ProjectActions slug="j-clothes" recruiter />
 						</div>
 					</article>
 					<article className="recruiter-project-card">
@@ -390,7 +432,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 							<span className="recruiter-project-label">PERSONAL UI DESIGN / 01</span>
 							<h3>Petal &amp; Stem</h3>
 							<p>A flower-shop concept with an editorial home page, product collection, and a warm visual style.</p>
-							<a className="recruiter-project-action" href="https://www.figma.com/make/HolPTmatYgxMceCxkBvQMi/Bloom-and-Co-Flower-Shop?t=IicLF2tbegGEWGA7-1" target="_blank" rel="noreferrer">Explore it <ArrowUpRight /></a>
+							<ProjectActions slug="petal-and-stem" recruiter />
 						</div>
 					</article>
 					<article className="recruiter-project-card">
@@ -399,7 +441,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 							<span className="recruiter-project-label">PERSONAL UI DESIGN / 02</span>
 							<h3>Jhocoffee</h3>
 							<p>A café storefront concept with featured drinks, a menu preview, and a calm, welcoming layout.</p>
-							<a className="recruiter-project-action" href="https://www.figma.com/design/pDnDO36JdqRY8Fb2P3yCdM/Untitled?t=IicLF2tbegGEWGA7-1" target="_blank" rel="noreferrer">Explore it <ArrowUpRight /></a>
+							<ProjectActions slug="jhocoffee" recruiter />
 						</div>
 					</article>
 					<article className="recruiter-project-card">
@@ -408,7 +450,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 							<span className="recruiter-project-label">PERSONAL UI DESIGN / 03</span>
 							<h3>Verne&apos; Tastes</h3>
 							<p>A bakery concept with a curated cake collection, a warm brand identity, and a simple shopping flow.</p>
-							<a className="recruiter-project-action" href="https://www.figma.com/design/NloAW4LVuFRC5HWgb0xNik/Untitled?node-id=0-1&amp;t=Jh0QiKCQ4IHSoEsE-1" target="_blank" rel="noreferrer">Explore it <ArrowUpRight /></a>
+							<ProjectActions slug="verne-tastes" recruiter />
 						</div>
 					</article>
 				</div>
@@ -680,7 +722,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 					</div>
 					<div className="design-project-copy">
 						<p>A warm flower-shop concept with an editorial home page, curated product collection, and a welcoming brand style.</p>
-						<a className="case-study-link project-action-button" href="https://www.figma.com/make/HolPTmatYgxMceCxkBvQMi/Bloom-and-Co-Flower-Shop?t=IicLF2tbegGEWGA7-1" target="_blank" rel="noreferrer"><strong>Explore it <ArrowUpRight /></strong></a>
+						<ProjectActions slug="petal-and-stem" />
 					</div>
 				</div>				<div
 					className="design-board screenshot-board petal-board"
@@ -704,7 +746,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 					</div>
 					<div className="design-project-copy">
 						<p>A café storefront concept with featured drinks, a full menu preview, and a calm, welcoming layout.</p>
-						<a className="case-study-link project-action-button" href="https://www.figma.com/design/pDnDO36JdqRY8Fb2P3yCdM/Untitled?t=IicLF2tbegGEWGA7-1" target="_blank" rel="noreferrer"><strong>Explore it <ArrowUpRight /></strong></a>
+						<ProjectActions slug="jhocoffee" />
 					</div>
 				</div>				<div
 					className="design-board jhocoffee-board"
@@ -771,7 +813,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 					</div>
 					<div className="design-project-copy">
 						<p>A bakery concept featuring a curated cake collection, warm colours, and a simple shopping experience.</p>
-						<a className="case-study-link project-action-button" href="https://www.figma.com/design/NloAW4LVuFRC5HWgb0xNik/Untitled?node-id=0-1&amp;t=Jh0QiKCQ4IHSoEsE-1" target="_blank" rel="noreferrer"><strong>Explore it <ArrowUpRight /></strong></a>
+						<ProjectActions slug="verne-tastes" />
 					</div>
 				</div>				<div
 					className="design-board verne-board"
@@ -839,6 +881,17 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 					</div>
 					<p>Some of the work I&apos;ve built while practising web development, exploring ideas, and learning by making things.</p>
 				</div>
+				<div className="design-caption flowers-bloom-caption">
+					<div>
+						<span>PERSONAL PROJECT / FULL-STACK</span>
+						<h3>Flowers &amp; Bloom</h3>
+					</div>
+					<div className="design-project-copy">
+						<p>A PHP-powered flower shop with product discovery, customer accounts, cart and checkout, plus a private dashboard for order fulfilment and inventory.</p>
+						<ProjectActions slug="flowers-and-bloom" />
+					</div>
+				</div>
+				<FlowersBloomScreenshots />
 				<div className="design-caption jclothes-caption">
 					<div>
 						<span>PERSONAL PROJECT / FULL-STACK</span>
@@ -846,7 +899,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 					</div>
 					<div className="design-project-copy">
 						<p>I built J Clothes as a PHP-powered online store with product browsing, a shopping bag, customer accounts, and a responsive layout.</p>
-						<a className="case-study-link project-action-button live-website-link" href="https://j-clothes-php-shop.vercel.app" target="_blank" rel="noreferrer"><strong>Live Website <ArrowUpRight /></strong></a>
+						<ProjectActions slug="j-clothes" />
 					</div>
 				</div>
 
@@ -872,7 +925,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 					</div>
 					<div className="design-project-copy">
 						<p>A motorcycle parts and repair platform that helps Cavite riders find parts, compare services, and connect with local workshops.</p>
-						<a className="case-study-link project-action-button live-website-link" href="https://cavitemototech.ogm1.com/#/" target="_blank" rel="noreferrer"><strong>Live Website <ArrowUpRight /></strong></a>
+						<ProjectActions slug="cavite-mototech" />
 					</div>
 				</div>
 
