@@ -1956,6 +1956,33 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .objective-quote { color: #eef2ef; }
 .site-shell[data-theme="dark"] .objective-note { color: #bfd092; }
 
+/* Keep every portfolio project caption on the same label/title/copy/actions grid. */
+.design-caption {
+  grid-template-columns: minmax(150px, .72fr) minmax(175px, 1fr) minmax(260px, 1.35fr) minmax(315px, 1.55fr);
+  align-items: center;
+  gap: 16px 18px;
+}
+.design-caption > div,
+.design-caption .design-project-copy { display: contents; }
+.design-caption p { max-width: none; justify-self: start; padding: 0; }
+.design-caption .project-actions { align-self: center; }
+.selected-thesis-caption h3 { font-size: clamp(25px, 3vw, 38px); }
+@media (max-width: 1050px) {
+  .design-caption { grid-template-columns: minmax(145px, .8fr) minmax(0, 1.5fr); gap: 14px 24px; }
+  .design-caption > span,
+  .design-caption > h3 { grid-column: 1; }
+  .design-caption > p,
+  .design-caption > .project-actions { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .design-caption { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .design-caption > span,
+  .design-caption > h3,
+  .design-caption > p,
+  .design-caption > .project-actions { grid-column: 1; }
+  .design-caption .project-actions { flex-wrap: wrap; }
+}
+
 /* Consistent project links, live-site captures, and readable case-study pages. */
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .project-actions-recruiter { margin-top: auto; padding-top: 16px; }
