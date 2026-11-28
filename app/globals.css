@@ -1955,6 +1955,8 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .objective-section .section-index { color: #b4c0b6; }
 .site-shell[data-theme="dark"] .objective-quote { color: #eef2ef; }
 .site-shell[data-theme="dark"] .objective-note { color: #bfd092; }
+.site-shell[data-theme="dark"] .selected-thesis-caption h2 { color: #eef2ef; }
+.site-shell[data-theme="dark"] .selected-thesis-caption h2 em { color: #c5de92; }
 
 /* Keep each project label and title together so they never collide. */
 .design-caption {
