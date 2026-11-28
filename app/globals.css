@@ -1959,6 +1959,18 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .selected-thesis-caption h2 { color: #eef2ef; }
 .site-shell[data-theme="dark"] .selected-thesis-caption h2 em { color: #c5de92; }
 
+.recruiter-project-featured .case-study-link.project-action-button {
+  color: #f3f7ef;
+  border-color: #9eb85a;
+  background: rgba(215, 251, 104, .08);
+}
+.recruiter-project-featured .case-study-link.project-action-button strong { color: inherit; }
+.recruiter-project-featured .case-study-link.project-action-button:hover {
+  color: #101b18;
+  border-color: #efffb9;
+  background: #d7fb68;
+}
+
 /* Keep each project label and title together so they never collide. */
 .design-caption {
   grid-template-columns: minmax(190px, .8fr) minmax(0, 1.2fr);
