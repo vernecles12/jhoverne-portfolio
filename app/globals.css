@@ -1956,30 +1956,25 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .objective-quote { color: #eef2ef; }
 .site-shell[data-theme="dark"] .objective-note { color: #bfd092; }
 
-/* Keep every portfolio project caption on the same label/title/copy/actions grid. */
+/* Keep each project label and title together so they never collide. */
 .design-caption {
-  grid-template-columns: minmax(150px, .72fr) minmax(175px, 1fr) minmax(260px, 1.35fr) minmax(315px, 1.55fr);
-  align-items: center;
-  gap: 16px 18px;
+  grid-template-columns: minmax(190px, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 18px 38px;
 }
-.design-caption > div,
-.design-caption .design-project-copy { display: contents; }
-.design-caption p { max-width: none; justify-self: start; padding: 0; }
-.design-caption .project-actions { align-self: center; }
+.design-caption > div { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
+.design-caption > div:first-child h3 { max-width: 100%; overflow-wrap: anywhere; line-height: 1.12; }
+.design-caption .design-project-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
+.design-caption p { max-width: 560px; justify-self: start; padding: 0; }
+.design-caption .project-actions { margin-top: 18px; }
 .selected-thesis-caption h3 { font-size: clamp(25px, 3vw, 38px); }
 @media (max-width: 1050px) {
-  .design-caption { grid-template-columns: minmax(145px, .8fr) minmax(0, 1.5fr); gap: 14px 24px; }
-  .design-caption > div:first-child > span { grid-column: 1; grid-row: 1; }
-  .design-caption > div:first-child > h3 { grid-column: 1; grid-row: 2; }
-  .design-caption .design-project-copy > p { grid-column: 2; grid-row: 1; }
-  .design-caption .design-project-copy > .project-actions { grid-column: 2; grid-row: 2; }
+  .design-caption { grid-template-columns: minmax(170px, .8fr) minmax(0, 1.2fr); gap: 16px 24px; }
 }
 @media (max-width: 760px) {
-  .design-caption { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .design-caption > div:first-child > span { grid-column: 1; grid-row: 1; }
-  .design-caption > div:first-child > h3 { grid-column: 1; grid-row: 2; }
-  .design-caption .design-project-copy > p { grid-column: 1; grid-row: 3; }
-  .design-caption .design-project-copy > .project-actions { grid-column: 1; grid-row: 4; }
+  .design-caption { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .design-caption > div { width: 100%; }
+  .design-caption .design-project-copy { min-height: 0; }
   .design-caption .project-actions { flex-wrap: wrap; }
 }
 
