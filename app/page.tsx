@@ -921,7 +921,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 				<div className="design-caption selected-thesis-caption">
 					<div className="design-caption-heading">
 						<span>THESIS PLATFORM / 2026</span>
-						<h3>CAVITE MotoTech</h3>
+						<h2>CAVITE<br /><em>MotoTech.</em></h2>
 					</div>
 					<div className="design-project-copy">
 						<p>A motorcycle parts and repair platform that helps Cavite riders find parts, compare services, and connect with local workshops.</p>

@@ -1967,7 +1967,13 @@ button:focus-visible {
 .design-caption .design-project-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
 .design-caption p { max-width: 560px; justify-self: start; padding: 0; }
 .design-caption .project-actions { margin-top: 18px; }
-.selected-thesis-caption h3 { font-size: clamp(25px, 3vw, 38px); }
+.selected-thesis-caption h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(42px, 5vw, 65px)/1.08 var(--display);
+  letter-spacing: -3.5px;
+}
+.selected-thesis-caption h2 em { color: #788c60; font-style: normal; }
 @media (max-width: 1050px) {
   .design-caption { grid-template-columns: minmax(170px, .8fr) minmax(0, 1.2fr); gap: 16px 24px; }
 }
@@ -1975,6 +1981,7 @@ button:focus-visible {
   .design-caption { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .design-caption > div { width: 100%; }
   .design-caption .design-project-copy { min-height: 0; }
+  .selected-thesis-caption h2 { font-size: clamp(42px, 11vw, 58px); letter-spacing: -2.8px; }
   .design-caption .project-actions { flex-wrap: wrap; }
 }
 
