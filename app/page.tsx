@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { caseStudyProjects } from "./case-studies/projects";
 import { useThemePreference, type ThemePreference } from "./theme-preference";
 
@@ -280,6 +280,51 @@ function SocialLinks({ variant }: { variant: "portfolio" | "recruiter" }) {
 	);
 }
 
+function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
+	const [draftUrl, setDraftUrl] = useState("");
+
+	function openEmailDraft(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		const formData = new FormData(event.currentTarget);
+		const name = String(formData.get("name") ?? "").trim();
+		const email = String(formData.get("email") ?? "").trim();
+		const message = String(formData.get("message") ?? "").trim();
+		const composeUrl = new URL("https://mail.google.com/mail/");
+		composeUrl.searchParams.set("view", "cm");
+		composeUrl.searchParams.set("fs", "1");
+		composeUrl.searchParams.set("to", "vhaniemorcilla4785@gmail.com");
+		composeUrl.searchParams.set("su", `Portfolio message from ${name}`);
+		composeUrl.searchParams.set("body", `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+		const url = composeUrl.toString();
+		const draftWindow = window.open(url, "_blank");
+		if (draftWindow) draftWindow.opener = null;
+		setDraftUrl(url);
+	}
+
+	return (
+		<form className={`contact-form contact-form-${variant}`} onSubmit={openEmailDraft}>
+			<div className="contact-form-fields">
+				<label>
+					<span>Name</span>
+					<input name="name" type="text" autoComplete="name" placeholder="Your name" maxLength={100} required />
+				</label>
+				<label>
+					<span>Email</span>
+					<input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
+				</label>
+			</div>
+			<label className="contact-form-message">
+				<span>Message</span>
+				<textarea name="message" placeholder="Tell me about your project or idea" rows={6} maxLength={5000} required />
+			</label>
+			<div className="contact-form-actions">
+				<button type="submit" className="contact-form-submit">Send message</button>
+				{draftUrl && <p role="status">Review your message in Gmail and press Send. <a href={draftUrl} target="_blank" rel="noreferrer">Open the draft</a></p>}
+			</div>
+		</form>
+	);
+}
+
 function ViewModeSwitcher({ view, onChange }: { view: ViewMode; onChange: (nextView: ViewMode) => void }) {
 	return (
 		<div className="view-mode-switch" role="group" aria-label="Choose a portfolio view">
@@ -474,6 +519,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, themePreference, o
 						<span className="recruiter-contact-detail">Cavite, Philippines</span>
 						<SocialLinks variant="recruiter" />
 					</div>
+					<ContactForm variant="recruiter" />
 				</div>
 			</section>
 
@@ -765,6 +811,7 @@ function PortfolioView({ view, onChangeView, themePreference, onChangeTheme, sho
 						<SocialLinks variant="portfolio" />
 					</div>
 				</div>
+				<ContactForm variant="portfolio" />
 			</section>
 
 			<footer className="site-footer">
