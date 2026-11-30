@@ -47,3 +47,16 @@ This repository includes workspace settings for Git auto-fetch and the VS Code m
 6. After the pull request is merged, return to `main` and pull again: `git switch main` followed by `git pull --ff-only origin main`.
 
 For an existing local clone, confirm that `origin` points to this repository with `git remote -v`. Workspace settings enable automatic remote fetching and the three-way merge editor; they do not change GitHub permissions or bypass conflicts.
+
+
+## Contact form (Resend)
+
+The **Send message** form sends messages through the server-side `/api/contact` route. It sends to `vhaniemorcilla4785@gmail.com` and uses the visitor's email as the reply-to address. The Resend API key is read only on the server; never add it to client-side code or commit a real key.
+
+1. Create a Resend API key in the Resend dashboard.
+2. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` to your real key.
+3. Restart the local Next.js development server after changing environment variables.
+4. Verify `jhoverneportfolio.com` in Resend so the sender `website@jhoverneportfolio.com` is authorized.
+5. Add `RESEND_API_KEY` to the Vercel project's Environment Variables for the environments you deploy, then redeploy.
+
+See [RESEND_SETUP.md](./RESEND_SETUP.md) for the DNS records and verification checklist. The form will show a configuration error until the API key is set and the sending domain is verified.
