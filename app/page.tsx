@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCaseStudyProject } from "./case-studies/projects";
+import { caseStudyProjects } from "./case-studies/projects";
 
 const skillGroups = [
 	{
@@ -106,8 +106,7 @@ const strengths = [
 const navItems = [
 	{ label: "About", href: "#about" },
 	{ label: "Skills", href: "#skills" },
-	{ label: "UI Designs", href: "#designs" },
-	{ label: "Selected Works", href: "#selected-works" },
+	{ label: "Projects", href: "#projects" },
 	{ label: "Education", href: "#education" },
 	{ label: "Contact", href: "#contact" },
 ];
@@ -123,35 +122,82 @@ function ArrowUpRight() {
 	);
 }
 
-function ProjectActions({ slug, recruiter = false }: { slug: string; recruiter?: boolean }) {
-	const project = getCaseStudyProject(slug);
-	if (!project) return null;
-
+function BackToTopButton() {
 	return (
-		<div className={`project-actions ${recruiter ? "project-actions-recruiter" : ""}`}>
-			<a className="case-study-link project-action-button" href={`/case-studies/${project.slug}`}>
-				<strong>View Case Study <ArrowUpRight /></strong>
-			</a>
-			<a className="case-study-link project-action-button live-website-link" href={project.liveHref} target="_blank" rel="noreferrer">
-				<strong>{project.liveLabel} <ArrowUpRight /></strong>
-			</a>
-		</div>
+		<button type="button" className="footer-back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+			<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V4m-5 5 5-5 5 5" /></svg>
+			<span>Back to top</span>
+		</button>
 	);
 }
 
-function FlowersBloomScreenshots() {
-	const screenshots = getCaseStudyProject("flowers-and-bloom")?.screenshots;
-	if (!screenshots) return null;
+type ProjectCategory = "All" | "Full Stack" | "UI Design" | "Thesis";
+
+const projectCategories: ProjectCategory[] = ["All", "Full Stack", "UI Design", "Thesis"];
+
+function getProjectCategory(kind: string): Exclude<ProjectCategory, "All"> {
+	const normalizedKind = kind.toLowerCase();
+	if (normalizedKind.includes("thesis")) return "Thesis";
+	if (normalizedKind.includes("ui design")) return "UI Design";
+	return "Full Stack";
+}
+
+function ProjectDirectory({ id, variant }: { id: string; variant: "portfolio" | "recruiter" }) {
+	const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+	const projects = activeCategory === "All"
+		? caseStudyProjects
+		: caseStudyProjects.filter((project) => getProjectCategory(project.kind) === activeCategory);
 
 	return (
-		<div className="flowers-bloom-screenshots" aria-label="Flowers and Bloom website screenshots">
-			{screenshots.map((screenshot) => (
-				<figure key={screenshot.src}>
-					<img src={screenshot.src} alt={screenshot.alt} width="1600" height="1200" loading="lazy" />
-					<figcaption>{screenshot.label}</figcaption>
-				</figure>
-			))}
-		</div>
+		<section className={"project-directory project-directory-" + variant} id={id} aria-labelledby={id + "-title"}>
+			<div className="project-directory-heading">
+				<div>
+					<p className="eyebrow">SELECT A PROJECT TYPE TO FILTER</p>
+					<h2 id={id + "-title"}>All projects.</h2>
+				</div>
+				<p>Browse full-stack websites, interface design drafts, and thesis work together. Each project includes details, tools, and project images.</p>
+			</div>
+			<div className="project-filters" role="group" aria-label="Filter projects by type">
+				{projectCategories.map((category) => (
+					<button
+						key={category}
+						type="button"
+						className={"project-filter" + (activeCategory === category ? " is-active" : "")}
+						aria-pressed={activeCategory === category}
+						onClick={() => setActiveCategory(category)}
+					>
+						{category === "All" ? "All projects" : category}
+					</button>
+				))}
+			</div>
+			<div className="project-directory-grid" aria-live="polite">
+				{projects.map((project) => (
+					<article className="project-directory-card" key={project.slug}>
+						<div className="project-directory-image-wrap">
+							<img
+								src={project.screenshots?.[0]?.src ?? "/profile.jpg"}
+								alt={project.screenshots?.[0]?.alt ?? project.title + " project preview"}
+								width="1600"
+								height="1200"
+								loading="lazy"
+							/>
+						</div>
+						<div className="project-directory-copy">
+							<span className="project-directory-kind">{project.kind}</span>
+							<h3>{project.title}</h3>
+							<p>{project.intro}</p>
+							<div className="project-directory-tech" aria-label="Technologies">
+								{project.technologies.slice(0, 4).map((technology) => <span key={technology}>{technology}</span>)}
+							</div>
+							<div className="project-directory-actions">
+								<a href={"/case-studies/" + project.slug} className="project-directory-case-study">View Case Study <ArrowUpRight /></a>
+								<a href={project.liveHref} target="_blank" rel="noreferrer" className="project-directory-live">{project.liveLabel} <ArrowUpRight /></a>
+							</div>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
 	);
 }
 
@@ -257,9 +303,23 @@ function ViewModeSwitcher({ view, onChange }: { view: ViewMode; onChange: (nextV
 export default function Home() {
 	const [view, setView] = useState<ViewMode>("portfolio");
 	const [theme, setTheme] = useState<ThemeMode>("light");
+	const [showBackToTop, setShowBackToTop] = useState(false);
 	useEffect(() => {
 		const savedTheme = window.localStorage.getItem("portfolio-theme");
 		if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+	}, []);
+	useEffect(() => {
+		const updateBackToTopVisibility = () => {
+			const { scrollHeight } = document.documentElement;
+			setShowBackToTop(window.scrollY + window.innerHeight >= scrollHeight - 56);
+		};
+		updateBackToTopVisibility();
+		window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+		window.addEventListener("resize", updateBackToTopVisibility);
+		return () => {
+			window.removeEventListener("scroll", updateBackToTopVisibility);
+			window.removeEventListener("resize", updateBackToTopVisibility);
+		};
 	}, []);
 
 	const toggleTheme = () => {
@@ -278,16 +338,16 @@ export default function Home() {
 
 			<div key={view} className={`view-stage view-stage-${view}`}>
 				{view === "recruiter" ? (
-					<RecruiterView view={view} onChangeView={changeView} onShowPortfolio={() => changeView("portfolio")} theme={theme} onToggleTheme={toggleTheme} />
+					<RecruiterView view={view} onChangeView={changeView} onShowPortfolio={() => changeView("portfolio")} theme={theme} onToggleTheme={toggleTheme} showBackToTop={showBackToTop} />
 				) : (
-					<PortfolioView view={view} onChangeView={changeView} theme={theme} onToggleTheme={toggleTheme} />
+					<PortfolioView view={view} onChangeView={changeView} theme={theme} onToggleTheme={toggleTheme} showBackToTop={showBackToTop} />
 				)}
 			</div>
 		</main>
 	);
 }
 
-function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleTheme }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; onShowPortfolio: () => void; theme: ThemeMode; onToggleTheme: () => void }) {
+function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleTheme, showBackToTop }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; onShowPortfolio: () => void; theme: ThemeMode; onToggleTheme: () => void; showBackToTop: boolean }) {
 	return (
 		<div className="recruiter-view">
 			<header className="recruiter-header">
@@ -298,8 +358,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 				<nav className="recruiter-nav" aria-label="Recruiter navigation">
 					<a href="#recruiter-about">About</a>
 					<a href="#recruiter-skills">Skills</a>
-					<a href="#recruiter-projects">Projects</a>
-					<a href="#recruiter-personal-projects">Personal Projects</a>
+					<a href="#recruiter-projects">All Projects</a>
 					<a href="#recruiter-education">Education</a>
 					<a href="#recruiter-contact">Contact</a>
 					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
@@ -309,20 +368,19 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 					<nav aria-label="Recruiter mobile navigation">
 						<a href="#recruiter-about">About</a>
 						<a href="#recruiter-skills">Skills</a>
-						<a href="#recruiter-projects">Thesis Project</a>
-						<a href="#recruiter-personal-projects">Personal Projects</a>
+						<a href="#recruiter-projects">All Projects</a>
 						<a href="#recruiter-education">Education</a>
 						<a href="#recruiter-contact">Contact</a>
 						<ThemeToggle theme={theme} onToggle={onToggleTheme} />
 						<div className="mobile-menu-actions">
-							<a className="header-cta" href="mailto:vhaniemorcilla4785@gmail.com">Let&apos;s talk <ArrowUpRight /></a>
+							<a className="header-cta" href="#recruiter-contact">Let&apos;s talk <ArrowUpRight /></a>
 							<ViewModeSwitcher view={view} onChange={onChangeView} />
 						</div>
 					</nav>
 				</details>
 				<div className="header-actions">
 					<ViewModeSwitcher view={view} onChange={onChangeView} />
-					<a className="header-cta" href="mailto:vhaniemorcilla4785@gmail.com">Let&apos;s talk <ArrowUpRight /></a>
+					<a className="header-cta" href="#recruiter-contact">Let&apos;s talk <ArrowUpRight /></a>
 				</div>
 			</header>
 
@@ -387,73 +445,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 					<div>{strengths.map((strength) => <span key={strength}>{strength}</span>)}</div>
 				</div>
 
-				<div className="recruiter-section-heading recruiter-heading-spaced" id="recruiter-projects">
-					<span className="section-index">THESIS PROJECT</span>
-					<span className="section-rule" />
-				</div>
-				<div className="recruiter-project-grid recruiter-thesis-grid">
-					<article className="recruiter-project-card recruiter-project-featured">
-						<img className="recruiter-project-image" src="/MOTO%20CVT.png" alt="CAVITE MotoTech landing page" width="1365" height="692" loading="lazy" />
-						<div className="recruiter-project-copy">
-							<span className="recruiter-project-label">THESIS PLATFORM / 2026</span>
-							<h3>CAVITE MotoTech</h3>
-							<p>A motorcycle parts and repair platform that helps Cavite riders find parts, compare services, and connect with local workshops.</p>
-							<ProjectActions slug="cavite-mototech" recruiter />
-						</div>
-					</article>
-				</div>
-
-				<div className="recruiter-section-heading recruiter-heading-spaced" id="recruiter-personal-projects">
-					<span className="section-index">PERSONAL PROJECTS</span>
-					<span className="section-rule" />
-				</div>
-				<div className="recruiter-project-grid recruiter-personal-grid">
-					<article className="recruiter-project-card">
-						<img className="recruiter-project-image recruiter-flower-home" src="/flowers-and-bloom/01-landing.png" alt="Flowers and Bloom home page" width="1600" height="1200" loading="lazy" />
-						<div className="recruiter-project-copy">
-							<span className="recruiter-project-label">PERSONAL PROJECT / FULL-STACK</span>
-							<h3>Flowers &amp; Bloom</h3>
-							<p>A PHP flower shop with bouquet discovery, customer accounts, cart and checkout, plus private staff tools for orders and inventory.</p>
-							<ProjectActions slug="flowers-and-bloom" recruiter />
-						</div>
-					</article>
-					<article className="recruiter-project-card">
-						<img className="recruiter-project-image" src="/recruiter-images/j-clothes-landing.png" alt="J Clothes landing page" width="1031" height="591" loading="lazy" />
-						<div className="recruiter-project-copy">
-							<span className="recruiter-project-label">PERSONAL PROJECT / FULL-STACK</span>
-							<h3>J Clothes</h3>
-							<p>I built J Clothes as a PHP-powered online store with product browsing, a shopping bag, customer accounts, and a responsive layout.</p>
-							<ProjectActions slug="j-clothes" recruiter />
-						</div>
-					</article>
-					<article className="recruiter-project-card">
-						<img className="recruiter-project-image" src="/Flower%20shop%20(2).png" alt="Petal & Stem landing page" width="1363" height="682" loading="lazy" />
-						<div className="recruiter-project-copy">
-							<span className="recruiter-project-label">PERSONAL UI DESIGN / 01</span>
-							<h3>Petal &amp; Stem</h3>
-							<p>A flower-shop concept with an editorial home page, product collection, and a warm visual style.</p>
-							<ProjectActions slug="petal-and-stem" recruiter />
-						</div>
-					</article>
-					<article className="recruiter-project-card">
-						<img className="recruiter-project-image" src="/recruiter-images/jhocoffee-landing-enhanced.png" alt="Jhocoffee landing page" width="578" height="366" loading="lazy" />
-						<div className="recruiter-project-copy">
-							<span className="recruiter-project-label">PERSONAL UI DESIGN / 02</span>
-							<h3>Jhocoffee</h3>
-							<p>A café storefront concept with featured drinks, a menu preview, and a calm, welcoming layout.</p>
-							<ProjectActions slug="jhocoffee" recruiter />
-						</div>
-					</article>
-					<article className="recruiter-project-card">
-						<img className="recruiter-project-image" src="/Verne%27%20Tastes%20(1).png" alt="Verne Tastes bakery landing page" width="468" height="375" loading="lazy" />
-						<div className="recruiter-project-copy">
-							<span className="recruiter-project-label">PERSONAL UI DESIGN / 03</span>
-							<h3>Verne&apos; Tastes</h3>
-							<p>A bakery concept with a curated cake collection, a warm brand identity, and a simple shopping flow.</p>
-							<ProjectActions slug="verne-tastes" recruiter />
-						</div>
-					</article>
-				</div>
+				<ProjectDirectory variant="recruiter" id="recruiter-projects" />
 
 				<div className="recruiter-section-heading recruiter-heading-spaced" id="recruiter-education">
 					<span className="section-index">EDUCATION &amp; CERTIFICATE</span>
@@ -490,15 +482,20 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 			</section>
 
 			<footer className="site-footer recruiter-footer">
-				<a className="footer-brand" href="#recruiter-about">JM<span>.</span></a>
-				<span>© {new Date().getFullYear()} Jhoverne Morcilla</span>
-				<button type="button" className="recruiter-footer-switch" onClick={onShowPortfolio}>SWITCH TO PORTFOLIO VIEW ↗</button>
+				<div className="footer-meta">
+					<a className="footer-brand" href="#recruiter-about">JM<span>.</span></a>
+					<span>&copy; {new Date().getFullYear()} Jhoverne Morcilla</span>
+				</div>
+				<div className="recruiter-footer-actions">
+					<button type="button" className="recruiter-footer-switch" onClick={onShowPortfolio}>Switch to Portfolio View <ArrowUpRight /></button>
+					{showBackToTop && <BackToTopButton />}
+				</div>
 			</footer>
 		</div>
 	);
 }
 
-function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; theme: ThemeMode; onToggleTheme: () => void }) {
+function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; theme: ThemeMode; onToggleTheme: () => void; showBackToTop: boolean }) {
 	return (
 		<div className="portfolio-view">
 			<header className="site-header">
@@ -518,7 +515,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 
 				<div className="header-actions">
 					<ViewModeSwitcher view={view} onChange={onChangeView} />
-					<a className="header-cta" href="mailto:vhaniemorcilla4785@gmail.com">Let&apos;s talk <ArrowUpRight /></a>
+					<a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight /></a>
 				</div>
 
 				<details className="mobile-menu">
@@ -534,7 +531,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 						))}
 						<ThemeToggle theme={theme} onToggle={onToggleTheme} />
 						<div className="mobile-menu-actions">
-							<a className="header-cta" href="mailto:vhaniemorcilla4785@gmail.com">Let&apos;s talk <ArrowUpRight /></a>
+							<a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight /></a>
 							<ViewModeSwitcher view={view} onChange={onChangeView} />
 						</div>
 					</nav>
@@ -591,7 +588,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 						</div>
 						<img
 							className="portrait"
-							src="/profile.jpg?v=20261124"
+							src="/jhoverne-portrait.jpg"
 							width="330"
 							height="275"
 							loading="eager"
@@ -695,292 +692,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 				</div>
 			</section>
 
-			<section className="designs-section section-wrap" id="designs">
-				<div className="section-heading">
-						<span className="section-index">UI DESIGN DRAFTS</span>
-					<span className="section-rule" />
-				</div>
-				<div className="designs-heading">
-					<div>
-						<p className="eyebrow">PERSONAL UI EXERCISE</p>
-						<h2>
-							Designing the
-							<br />
-							<em>details.</em>
-						</h2>
-					</div>
-					<p>
-						Exploring a warm, editorial shopping experience for a flower brand
-						through layered interface drafts.
-					</p>
-				</div>
-
-				<div className="design-caption">
-					<div>
-						<span>PERSONAL UI DESIGN / 01</span>
-						<h3>Petal &amp; Stem</h3>
-					</div>
-					<div className="design-project-copy">
-						<p>A warm flower-shop concept with an editorial home page, curated product collection, and a welcoming brand style.</p>
-						<ProjectActions slug="petal-and-stem" />
-					</div>
-				</div>				<div
-					className="design-board screenshot-board petal-board"
-					aria-label="Petal and Stem public UI screenshots"
-				>
-					<div className="screenshot-gallery" aria-label="Petal and Stem UI screenshots">
-						<img className="screenshot screenshot-main" src="/Flower%20shop%20(2).png" alt="Flower shop 2 - Petal and Stem interface" />
-						<img className="screenshot screenshot-detail screenshot-detail-one" src="/Flower%20shop%20(3).png" alt="Flower shop 3 - Petal and Stem collection" />
-						<img className="screenshot screenshot-detail screenshot-detail-two" src="/Flower%20shop%20(1).png" alt="Flower shop 1 - Petal and Stem edit" />
-						<img className="screenshot screenshot-detail extra-1" src="/Flower%20shop%20(4).png" alt="Flower shop 4 - Petal and Stem account" />
-						<img className="screenshot screenshot-detail extra-2" src="/Flower%20shop%20(5).png" alt="Flower shop 5 - Petal and Stem details" />
-						<img className="screenshot screenshot-detail extra-3" src="/Flower%20shop%20(6).png" alt="Flower shop 6 - Petal and Stem checkout" />
-					</div>
-				</div>
-
-
-				<div className="design-caption jhocoffee-caption">
-					<div>
-						<span>PERSONAL UI DESIGN / 02</span>
-						<h3>Jhocoffee</h3>
-					</div>
-					<div className="design-project-copy">
-						<p>A café storefront concept with featured drinks, a full menu preview, and a calm, welcoming layout.</p>
-						<ProjectActions slug="jhocoffee" />
-					</div>
-				</div>				<div
-					className="design-board jhocoffee-board"
-					aria-label="Layered Jhocoffee café UI design draft"
-				>
-					<div className="design-board screenshot-board jhocoffee-gallery-board" aria-label="Jhocoffee public UI screenshots">
-						<div className="screenshot-gallery">
-							<img className="screenshot screenshot-main" src="/JhoCoffee%20(6).png" alt="JhoCoffee 6 - desktop storefront" />
-							<img className="screenshot screenshot-detail screenshot-detail-one" src="/JhoCoffee%20(3).png" alt="JhoCoffee 3 - coffee menu" />
-							<img className="screenshot screenshot-detail screenshot-detail-two" src="/JhoCoffee%20(4).png" alt="JhoCoffee 4 - account interface" />
-							<img className="screenshot screenshot-detail extra-1" src="/JhoCoffee%20(1).png" alt="JhoCoffee 1 - interface detail" />
-							<img className="screenshot screenshot-detail extra-2" src="/JhoCoffee%20(2).png" alt="JhoCoffee 2 - storefront detail" />
-							<img className="screenshot screenshot-detail extra-3" src="/JhoCoffee%20(5).png" alt="JhoCoffee 5 - sign in interface" />
-							<img className="screenshot screenshot-detail extra-4" src="/JhoCoffee%20(7).png" alt="JhoCoffee 7 - additional interface" />
-						</div>
-					</div>
-
-					<article className="jhoco-panel jhoco-hero">
-						<header>
-							<span className="jhoco-brand">Jhocoffee.</span>
-							<nav><span>Home</span><span>Menu</span><span>Contact</span></nav>
-							<button>Find a cup</button>
-						</header>
-						<div className="jhoco-hero-copy">
-							<small>DAILY ROAST / 2026</small>
-							<h3>Your daily cup.<br /><em>A little more joy.</em></h3>
-							<button>Explore the menu <span>→</span></button>
-						</div>
-						<div className="jhoco-cup" aria-hidden="true"><span>☕</span></div>
-					</article>
-
-					<article className="jhoco-panel jhoco-feature">
-						<div className="jhoco-feature-art"><span>☕</span></div>
-						<div className="jhoco-feature-copy">
-							<span>OUR FAVORITES</span>
-							<h4>A few house favorites.</h4>
-							<p>Comforting cups prepared with a smooth, rich, everyday character.</p>
-						</div>
-					</article>
-
-					<article className="jhoco-panel jhoco-menu">
-						<div className="jhoco-menu-head"><div><small>THE COFFEE EDIT</small><h3>Find your kind of coffee.</h3></div><span>View full menu →</span></div>
-						<div className="jhoco-products">
-							<div><span className="jhoco-badge">HOUSE PICK</span><div className="jhoco-drink jhoco-drink-one">☕</div><h4>Classic white</h4><p>Espresso · milk · soft foam</p><strong>$4.50</strong></div>
-							<div><span className="jhoco-badge">DARK &amp; BOLD</span><div className="jhoco-drink jhoco-drink-two">☕</div><h4>Brown sugar latte</h4><p>Espresso · caramel · cinnamon</p><strong>$5.00</strong></div>
-							<div><span className="jhoco-badge">REFRESHING</span><div className="jhoco-drink jhoco-drink-three">◉</div><h4>Cold brew cloud</h4><p>Cold brew · cream · vanilla</p><strong>$5.50</strong></div>
-						</div>
-					</article>
-
-					<article className="jhoco-panel jhoco-login">
-						<div className="jhoco-login-copy"><small>WELCOME BACK</small><h3>Your next favorite<br />moment is brewing.</h3></div>
-						<div className="jhoco-form"><div className="jhoco-tabs"><strong>Login</strong><span>Register</span></div><label>Email address<input value="hello@example.com" readOnly /></label><label>Password<input value="••••••••" readOnly /></label><button>Sign in <span>→</span></button></div>
-					</article>
-
-					<div className="design-tag"><span>CONCEPT 02</span><strong>Jhocoffee</strong></div>
-				</div>
-
-
-
-				<div className="design-caption verne-caption">
-					<div>
-						<span>PERSONAL UI DESIGN / 03</span>
-						<h3>Verne&apos; Tastes</h3>
-					</div>
-					<div className="design-project-copy">
-						<p>A bakery concept featuring a curated cake collection, warm colours, and a simple shopping experience.</p>
-						<ProjectActions slug="verne-tastes" />
-					</div>
-				</div>				<div
-					className="design-board verne-board"
-					aria-label="Layered Verne Tastes bakery and cake shop UI design draft"
-				>
-					<div className="design-board screenshot-board verne-gallery-board" aria-label="Verne Tastes public UI screenshots">
-						<div className="screenshot-gallery">
-							<img className="screenshot screenshot-main" src="/Verne%27%20Tastes%20(1).png" alt="Verne Tastes 1 - storefront" />
-							<img className="screenshot screenshot-detail screenshot-detail-one" src="/Verne%27%20Tastes%20(2).png" alt="Verne Tastes 2 - cake collection" />
-							<img className="screenshot screenshot-detail screenshot-detail-two" src="/Verne%27%20Tastes%20(3).png" alt="Verne Tastes 3 - collection detail" />
-							<img className="screenshot screenshot-detail extra-1" src="/Verne%27%20Tastes%20(4).png" alt="Verne Tastes 4 - interface detail" />
-							<img className="screenshot screenshot-detail extra-2" src="/Verne%27%20Tastes%20(5).png" alt="Verne Tastes 5 - account interface" />
-							<img className="screenshot screenshot-detail extra-3" src="/Verne%27%20Tastes%20(6).png" alt="Verne Tastes 6 - additional interface" />
-						</div>
-					</div>
-
-					<article className="verne-panel verne-hero">
-						<header>
-							<span className="verne-brand">Verne&apos; Taste</span>
-							<nav><span>Our cakes</span><span>Our story</span><span>Occasion</span></nav>
-							<button>Log in / Order</button>
-						</header>
-						<div className="verne-hero-copy">
-							<small>BAKE WITH LOVE / 2026</small>
-							<h3>A little slice<br />of happiness.</h3>
-							<p>Thoughtfully baked, beautifully finished, and made for the moments worth sharing.</p>
-							<button>Discover the collection <span>→</span></button>
-						</div>
-						<div className="verne-cake-art" aria-hidden="true">
-							<div className="cake-cake one" /><div className="cake-cake two" /><div className="cake-cake three" />
-						</div>
-					</article>
-
-					<article className="verne-panel verne-menu">
-						<div className="verne-menu-head"><div><small>OUR SWEET EDIT</small><h3>Pick your happy.</h3></div><button>View cake menu →</button></div>
-						<div className="verne-products">
-							<div><span className="verne-badge">SIGNATURE</span><div className="verne-cake strawberry">🍓</div><h4>Strawberry cloud</h4><p>Vanilla · berries · cream</p><strong>$28</strong></div>
-							<div><span className="verne-badge">RICH &amp; BOLD</span><div className="verne-cake chocolate">◉</div><h4>Chocolate reverie</h4><p>Cacao · ganache · cocoa</p><strong>$32</strong></div>
-							<div><span className="verne-badge">HOUSE FAVORITE</span><div className="verne-cake pistachio">●</div><h4>Pistachio dream</h4><p>Pistachio · vanilla · nuts</p><strong>$34</strong></div>
-							<div><span className="verne-badge">CELEBRATION</span><div className="verne-cake raspberry">✿</div><h4>Raspberry romance</h4><p>Raspberry · rose · cream</p><strong>$36</strong></div>
-						</div>
-					</article>
-
-					<article className="verne-panel verne-login">
-						<div className="verne-login-art"><span>Verne&apos; Taste</span><h3>Life is sweeter<br />with you here.</h3></div>
-						<div className="verne-form"><small>WELCOME BACK</small><h3>Your sweet moment.</h3><div className="verne-tabs"><strong>Login</strong><span>Register</span></div><label>Email address<input value="hello@example.com" readOnly /></label><label>Password<input value="••••••••" readOnly /></label><button>Log in <span>→</span></button></div>
-					</article>
-
-					<div className="design-tag"><span>CONCEPT 03</span><strong>Verne&apos; Tastes</strong></div>
-				</div>
-
-
-
-			</section>
-
-			<section className="personal-projects-section section-wrap" id="personal-projects">
-				<div className="section-heading">
-					<span className="section-index">PERSONAL PROJECTS</span>
-					<span className="section-rule" />
-				</div>
-				<div className="designs-heading personal-projects-heading">
-					<div>
-						<p className="eyebrow">BUILT OUTSIDE THE CLASSROOM</p>
-						<h2>Personal<br /><em>projects.</em></h2>
-					</div>
-					<p>Some of the work I&apos;ve built while practising web development, exploring ideas, and learning by making things.</p>
-				</div>
-				<div className="design-caption flowers-bloom-caption">
-					<div>
-						<span>PERSONAL PROJECT / FULL-STACK</span>
-						<h3>Flowers &amp; Bloom</h3>
-					</div>
-					<div className="design-project-copy">
-						<p>A PHP-powered flower shop with product discovery, customer accounts, cart and checkout, plus a private dashboard for order fulfilment and inventory.</p>
-						<ProjectActions slug="flowers-and-bloom" />
-					</div>
-				</div>
-				<FlowersBloomScreenshots />
-				<div className="design-caption jclothes-caption">
-					<div>
-						<span>PERSONAL PROJECT / FULL-STACK</span>
-						<h3>J Clothes</h3>
-					</div>
-					<div className="design-project-copy">
-						<p>I built J Clothes as a PHP-powered online store with product browsing, a shopping bag, customer accounts, and a responsive layout.</p>
-						<ProjectActions slug="j-clothes" />
-					</div>
-				</div>
-
-				<div className="design-board screenshot-board jclothes-board" aria-label="J Clothes full-stack PHP project screenshots">
-					<div className="screenshot-gallery">
-						<img className="screenshot screenshot-main" src="/j-clothes/J%20Clothes%201%20-%20Home.png" alt="J Clothes 1 - Home page" />
-						<img className="screenshot screenshot-detail screenshot-detail-one" src="/j-clothes/J%20Clothes%202%20-%20Shop.png" alt="J Clothes 2 - Shop page" />
-						<img className="screenshot screenshot-detail screenshot-detail-two" src="/j-clothes/J%20Clothes%203%20-%20Sign%20In.png" alt="J Clothes 3 - Sign in page" />
-					</div>
-				</div>
-			</section>
-
-			<section className="selected-works-section section-wrap" id="selected-works">
-				<div className="section-heading">
-						<span className="section-index">THESIS PROJECT</span>
-					<span className="section-rule" />
-				</div>
-
-				<div className="design-caption selected-thesis-caption">
-					<div className="design-caption-heading">
-						<span>THESIS PLATFORM / 2026</span>
-						<h2>CAVITE<br /><em>MotoTech.</em></h2>
-					</div>
-					<div className="design-project-copy">
-						<p>A motorcycle parts and repair platform that helps Cavite riders find parts, compare services, and connect with local workshops.</p>
-						<ProjectActions slug="cavite-mototech" />
-					</div>
-				</div>
-
-				<div className="design-board cavite-board" aria-label="CAVITE MotoTech 2026 thesis platform QA case study">
-					<article className="cavite-panel cavite-hero">
-						<header>
-							<span className="cavite-brand">CAVITE<span>◉</span></span>
-							<nav><span>Home</span><span>Parts</span><span>Shops</span><span>Services</span></nav>
-							<button>Sign up</button>
-						</header>
-						<div className="cavite-hero-copy">
-							<small>THESIS PLATFORM / 2026</small>
-							<h3>Motorcycle parts and repairs from verified Cavite shops.</h3>
-							<p>Compare parts, explore repair services, and book with trusted workshops.</p>
-							<a href="https://cavitemototech.ogm1.com/#/" target="_blank" rel="noreferrer">Explore the live system <span>↗</span></a>
-						</div>
-						<div className="cavite-product-visual"><div className="product-disc"><span>◉</span></div><div className="visual-switch"><strong>Assembled</strong><span>Exploded</span></div></div>
-					</article>
-
-					<article className="cavite-panel cavite-directory">
-						<div className="cavite-directory-top"><div><small>WORKSHOP DIRECTORY</small><h3>Verified local workshops</h3></div><span>11 shops matched</span></div>
-						<div className="cavite-shop-grid">
-							<div><span className="shop-status">PREMIUM</span><div className="shop-icon">⚙</div><h4>Rider Lab Works</h4><p>Silang · 21 km</p><small>Oil change · Brake service</small></div>
-							<div><span className="shop-status">OPEN</span><div className="shop-icon">⌂</div><h4>MotoCare Dasma</h4><p>Dasmariñas · 23 km</p><small>Engine repair · Electrical</small></div>
-							<div><span className="shop-status">VERIFIED</span><div className="shop-icon">◉</div><h4>CVT Performance</h4><p>Bacoor · 18 km</p><small>Parts · Transmission</small></div>
-						</div>
-					</article>
-
-					<article className="cavite-panel cavite-services">
-						<div><span>BRAKE SERVICE</span><strong>₱500</strong><h4>Brake inspection</h4><p>MotoData Motorcycle Shop</p><button>Book this service</button></div>
-						<div><span>ELECTRICAL REPAIR</span><strong>₱1,500</strong><h4>Battery &amp; wiring check</h4><p>QA Harbor Moto Garage</p><button>Book this service</button></div>
-						<div><span>OIL CHANGE</span><strong>₱200</strong><h4>Full synthetic oil</h4><p>Karu&apos;s MotorHub</p><button>Book this service</button></div>
-					</article>
-
-					<article className="cavite-panel cavite-account">
-						<div className="cavite-account-copy"><span>CAVITE MOTO TECH</span><h3>One account<br />for your bike.</h3><p>Manage your builds, bookings, orders, and saved workshops.</p></div>
-						<div className="cavite-form"><small>WELCOME BACK</small><h3>Sign in</h3><label>Email address<input value="rider@example.com" readOnly /></label><label>Password<input value="••••••••" readOnly /></label><button>Sign in <span>→</span></button></div>
-					</article>
-
-					<a className="cavite-qa-tag" href="https://cavitemototech.ogm1.com/#/" target="_blank" rel="noreferrer">
-						<span>QA CASE STUDY</span><strong>Explore live system ↗</strong>
-					</a>
-
-					<div className="design-board screenshot-board cavite-gallery-board" aria-label="CAVITE MotoTech public QA screenshots">
-						<div className="screenshot-gallery">
-							<img className="screenshot screenshot-main" src="/MOTO%20CVT.png" alt="MOTO CVT - main thesis dashboard" />
-							<img className="screenshot screenshot-detail screenshot-detail-one" src="/MOTO%20CVT%20(1).png" alt="MOTO CVT 1 - workshop directory" />
-							<img className="screenshot screenshot-detail screenshot-detail-two" src="/MOTO%20CVT%20(2).png" alt="MOTO CVT 2 - account interface" />
-							<img className="screenshot screenshot-detail extra-1" src="/MOTO%20CVT%20(3).png" alt="MOTO CVT 3 - parts interface" />
-							<img className="screenshot screenshot-detail extra-2" src="/MOTO%20CVT%20(4).png" alt="MOTO CVT 4 - booking interface" />
-							<img className="screenshot screenshot-detail extra-3" src="/MOTO%20CVT%20(5).png" alt="MOTO CVT 5 - service interface" />
-						</div>
-					</div>
-				</div>
-			</section>
+			<ProjectDirectory variant="portfolio" id="projects" />
 
 			<section className="education-section section-wrap" id="education">
 				<div className="section-heading">
@@ -1050,9 +762,11 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme }: { view: Vie
 			</section>
 
 			<footer className="site-footer">
-				<a className="footer-brand" href="#home">JM<span>.</span></a>
-				<span>© {new Date().getFullYear()} Jhoverne Morcilla</span>
-				<a href="#home" className="back-to-top">BACK TO TOP ↑</a>
+				<div className="footer-meta">
+					<a className="footer-brand" href="#home">JM<span>.</span></a>
+					<span>&copy; {new Date().getFullYear()} Jhoverne Morcilla</span>
+				</div>
+				{showBackToTop && <BackToTopButton />}
 			</footer>
 		</div>
 	);

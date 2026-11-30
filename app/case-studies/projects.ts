@@ -34,7 +34,7 @@ export const caseStudyProjects: CaseStudyProject[] = [
 		dataNote: "SQL/database: The public deployment does not identify the data store or SQL engine, so no database vendor is claimed.",
 		liveHref: "https://flowers-and-bloom-live.vercel.app/",
 		liveLabel: "Live Website",
-		portfolioHref: "/#personal-projects",
+		portfolioHref: "/#projects",
 		screenshots: [
 			{ src: "/flowers-and-bloom/01-landing.png", alt: "Flowers and Bloom landing page showing the floral studio home screen", label: "Landing page" },
 			{ src: "/flowers-and-bloom/02-dashboard-access.png", alt: "Flowers and Bloom account sign-in gate for protected staff features", label: "Dashboard sign-in gate" },
@@ -58,7 +58,12 @@ export const caseStudyProjects: CaseStudyProject[] = [
 		dataNote: "SQL/database: The public deployment does not identify the data store or SQL engine.",
 		liveHref: "https://j-clothes-php-shop.vercel.app/",
 		liveLabel: "Live Website",
-		portfolioHref: "/#personal-projects",
+		portfolioHref: "/#projects",
+		screenshots: [
+			{ src: "/j-clothes/J%20Clothes%201%20-%20Home.png", alt: "J Clothes home page with the storefront hero", label: "Home page" },
+			{ src: "/j-clothes/J%20Clothes%202%20-%20Shop.png", alt: "J Clothes product shop and clothing catalogue", label: "Shop" },
+			{ src: "/j-clothes/J%20Clothes%203%20-%20Sign%20In.png", alt: "J Clothes customer sign in screen", label: "Sign in" },
+		],
 	},
 	{
 		slug: "cavite-mototech",
@@ -77,7 +82,12 @@ export const caseStudyProjects: CaseStudyProject[] = [
 		dataNote: "The live build exposes PHP and Vue assets; its SQL/database engine is not disclosed in the public files.",
 		liveHref: "https://cavitemototech.ogm1.com/#/",
 		liveLabel: "Live Website",
-		portfolioHref: "/#selected-works",
+		portfolioHref: "/#projects",
+		screenshots: [
+			{ src: "/MOTO%20CVT.png", alt: "CAVITE MotoTech landing page for riders and workshops", label: "Landing page" },
+			{ src: "/MOTO%20CVT%20(1).png", alt: "CAVITE MotoTech motorcycle parts catalogue", label: "Parts catalogue" },
+			{ src: "/MOTO%20CVT%20(2).png", alt: "CAVITE MotoTech workshop and service listings", label: "Services" },
+		],
 	},
 	{
 		slug: "petal-and-stem",
@@ -92,7 +102,12 @@ export const caseStudyProjects: CaseStudyProject[] = [
 		dataNote: "This is a design prototype; it does not include application code or a database.",
 		liveHref: "https://www.figma.com/make/HolPTmatYgxMceCxkBvQMi/Bloom-and-Co-Flower-Shop?t=IicLF2tbegGEWGA7-1",
 		liveLabel: "Open Figma Prototype",
-		portfolioHref: "/#designs",
+		portfolioHref: "/#projects",
+		screenshots: [
+			{ src: "/Flower%20shop%20(2).png", alt: "Petal and Stem editorial flower-shop landing page", label: "Landing page" },
+			{ src: "/Flower%20shop%20(3).png", alt: "Petal and Stem curated flower collection", label: "Collection" },
+			{ src: "/Flower%20shop%20(6).png", alt: "Petal and Stem checkout concept", label: "Checkout concept" },
+		],
 	},
 	{
 		slug: "jhocoffee",
@@ -107,7 +122,12 @@ export const caseStudyProjects: CaseStudyProject[] = [
 		dataNote: "This is a design prototype; it does not include application code or a database.",
 		liveHref: "https://www.figma.com/design/pDnDO36JdqRY8Fb2P3yCdM/Untitled?t=IicLF2tbegGEWGA7-1",
 		liveLabel: "Open Figma Prototype",
-		portfolioHref: "/#designs",
+		portfolioHref: "/#projects",
+		screenshots: [
+			{ src: "/JhoCoffee%20(6).png", alt: "Jhocoffee cafe storefront concept", label: "Landing page" },
+			{ src: "/JhoCoffee%20(3).png", alt: "Jhocoffee menu and drink selection concept", label: "Menu" },
+			{ src: "/JhoCoffee%20(5).png", alt: "Jhocoffee sign in interface concept", label: "Sign in concept" },
+		],
 	},
 	{
 		slug: "verne-tastes",
@@ -122,7 +142,12 @@ export const caseStudyProjects: CaseStudyProject[] = [
 		dataNote: "This is a design prototype; it does not include application code or a database.",
 		liveHref: "https://www.figma.com/design/NloAW4LVuFRC5HWgb0xNik/Untitled?node-id=0-1&t=Jh0QiKCQ4IHSoEsE-1",
 		liveLabel: "Open Figma Prototype",
-		portfolioHref: "/#designs",
+		portfolioHref: "/#projects",
+		screenshots: [
+			{ src: "/Verne%27%20Tastes%20(1).png", alt: "Verne Tastes bakery landing page concept", label: "Landing page" },
+			{ src: "/Verne%27%20Tastes%20(2).png", alt: "Verne Tastes curated cake collection concept", label: "Cake collection" },
+			{ src: "/Verne%27%20Tastes%20(6).png", alt: "Verne Tastes additional ordering screen concept", label: "Ordering concept" },
+		],
 	},
 ];
 

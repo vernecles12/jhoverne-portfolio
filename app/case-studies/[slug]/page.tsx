@@ -14,7 +14,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 	return (
 		<main className="case-study-page">
 			<header className="case-study-header">
-				<a className="case-study-home" href={project.portfolioHref}>← Back to portfolio</a>
+				<a className="case-study-home" href={project.portfolioHref}>← All projects</a>
 				<a className="case-study-brand" href="/">JM <span>Jhoverne Morcilla</span></a>
 			</header>
 
@@ -27,7 +27,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 					<a className="case-study-primary" href={project.liveHref} target="_blank" rel="noreferrer">
 						{project.liveLabel} <span aria-hidden="true">↗</span>
 					</a>
-					<a className="case-study-secondary" href={project.portfolioHref}>Back to project draft</a>
+					<a className="case-study-secondary" href={project.portfolioHref}>Back to all projects</a>
 				</div>
 
 				<div className="case-study-facts">
@@ -65,8 +65,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 				{project.screenshots && (
 					<section className="case-study-screenshots">
 						<div>
-							<p className="case-study-eyebrow">LIVE SITE CAPTURES</p>
-							<h2>Three views of the site</h2>
+							<p className="case-study-eyebrow">PROJECT IMAGES</p>
+							<h2>Inside the project</h2>
 						</div>
 						<div className="case-study-screenshot-grid">
 							{project.screenshots.map((screenshot) => (
@@ -76,7 +76,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 								</figure>
 							))}
 						</div>
-						<p className="case-study-data-note">The Studio dashboard is staff-only. This capture shows the sign-in gate; dashboard data was not accessed.</p>
+						{project.slug === "flowers-and-bloom" && (
+							<p className="case-study-data-note">The Studio dashboard is staff-only. This capture shows the sign-in gate; dashboard data was not accessed.</p>
+						)}
 					</section>
 				)}
 			</article>
