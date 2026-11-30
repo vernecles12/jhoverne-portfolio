@@ -282,7 +282,7 @@ function SocialLinks({ variant }: { variant: "portfolio" | "recruiter" }) {
 
 function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+	const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string; emailFallback?: boolean } | null>(null);
 
 	async function sendMessage(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -306,6 +306,14 @@ function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 			const result = await response.json().catch(() => null) as { message?: string; error?: string } | null;
 
 			if (!response.ok) {
+				if (response.status === 503) {
+					setFeedback({
+						type: "error",
+						message: "The contact form is temporarily unavailable.",
+						emailFallback: true,
+					});
+					return;
+				}
 				throw new Error(result?.error ?? "Your message could not be sent. Please try again.");
 			}
 
@@ -344,7 +352,7 @@ function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 				</button>
 				{feedback && (
 					<p className={`contact-form-feedback is-${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"} aria-live="polite">
-						{feedback.message}
+						{feedback.message}{feedback.emailFallback && <> <a href="mailto:vhaniemorcilla4785@gmail.com">Email me directly</a>.</>}
 					</p>
 				)}
 			</div>
