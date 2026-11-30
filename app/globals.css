@@ -2125,6 +2125,31 @@ button:focus-visible {
 .case-study-screenshot-grid figcaption { padding: 10px 12px; color: #526158; font: 10px var(--mono); }
 .case-study-screenshots > .case-study-data-note { margin-top: 12px; }
 
+/* Case study pages use their own theme scope, separate from the portfolio shell. */
+.case-study-page[data-theme="dark"] { background: #111813; color: #edf2ec; color-scheme: dark; }
+.case-study-page[data-theme="dark"] .case-study-home,
+.case-study-page[data-theme="dark"] .case-study-brand span,
+.case-study-page[data-theme="dark"] .case-study-intro,
+.case-study-page[data-theme="dark"] .case-study-narrative section > p:last-child,
+.case-study-page[data-theme="dark"] .case-study-highlights ul,
+.case-study-page[data-theme="dark"] .case-study-data-note { color: #b7c3b8; }
+.case-study-page[data-theme="dark"] .case-study-home:hover { color: #d7fb68; }
+.case-study-page[data-theme="dark"] .case-study-view-controls button { border-color: rgba(215, 251, 104, .32); background: #1b261f; color: #e5ece5; }
+.case-study-page[data-theme="dark"] .case-study-view-controls button:hover,
+.case-study-page[data-theme="dark"] .case-study-view-controls button.is-active { border-color: #d7fb68; background: #2a382c; color: #f5f8f3; }
+.case-study-page[data-theme="dark"] .case-study-view-controls .case-study-theme-toggle { background: #273424; color: #e8f1d8; }
+.case-study-page[data-theme="dark"] .case-study-facts,
+.case-study-page[data-theme="dark"] .case-study-stack { border-color: rgba(232, 239, 233, .2); }
+.case-study-page[data-theme="dark"] .case-study-facts span,
+.case-study-page[data-theme="dark"] .case-study-eyebrow { color: #bfd092; }
+.case-study-page[data-theme="dark"] .case-study-primary { background: #d7fb68; color: #101b18; }
+.case-study-page[data-theme="dark"] .case-study-primary:hover { background: #e4ff94; }
+.case-study-page[data-theme="dark"] .case-study-secondary { border-color: rgba(232, 239, 233, .35); color: #e5ece5; }
+.case-study-page[data-theme="dark"] .case-study-secondary:hover { border-color: #d7fb68; background: #26352b; }
+.case-study-page[data-theme="dark"] .case-study-tags span { border-color: #627452; background: #202b24; color: #e5ece5; }
+.case-study-page[data-theme="dark"] .case-study-screenshot-grid figure { border-color: rgba(232, 239, 233, .2); background: #1b261f; }
+.case-study-page[data-theme="dark"] .case-study-screenshot-grid figcaption { color: #b7c3b8; }
+
 @media (max-width: 760px) {
   .flowers-bloom-screenshots, .case-study-screenshot-grid { grid-template-columns: 1fr; gap: 11px; }
   .case-study-page { padding: 0 18px 60px; }
