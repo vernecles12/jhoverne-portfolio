@@ -35,15 +35,15 @@ function subscribeToSystemTheme(onChange: () => void) {
 }
 
 export function useThemePreference() {
-	const preference = useSyncExternalStore(
+	const preference = useSyncExternalStore<ThemePreference>(
 		subscribeToThemePreference,
 		readThemePreference,
-		() => "light",
+		(): ThemePreference => "light",
 	);
-	const systemTheme = useSyncExternalStore(
+	const systemTheme = useSyncExternalStore<ThemeMode>(
 		subscribeToSystemTheme,
 		readSystemTheme,
-		() => "light",
+		(): ThemeMode => "light",
 	);
 	const theme = preference === "system" ? systemTheme : preference;
 
