@@ -294,7 +294,7 @@ function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 		composeUrl.searchParams.set("fs", "1");
 		composeUrl.searchParams.set("to", "vhaniemorcilla4785@gmail.com");
 		composeUrl.searchParams.set("su", `Portfolio message from ${name}`);
-		composeUrl.searchParams.set("body", `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+		composeUrl.searchParams.set("body", `From: ${name} <${email}>\n\n${message}`);
 
 		const gmailTab = window.open(composeUrl.toString(), "_blank");
 		if (gmailTab) {
