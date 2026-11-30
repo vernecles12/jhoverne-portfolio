@@ -473,7 +473,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 						<h2>Let&apos;s connect.</h2>
 					</div>
 					<div className="recruiter-contact-actions">
-						<a className="button button-primary" href="mailto:vhaniemorcilla4785@gmail.com">Email Jhoverne <ArrowUpRight /></a>
+						<a className="button button-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vhaniemorcilla4785%40gmail.com" target="_blank" rel="noreferrer">Email Jhoverne <ArrowUpRight /></a>
 						<a className="recruiter-contact-detail" href="tel:+639197750461">+63 919 775 0461</a>
 						<span className="recruiter-contact-detail">Cavite, Philippines</span>
 						<SocialLinks variant="recruiter" />
@@ -750,7 +750,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 					<div>
 						<p className="eyebrow">OPEN TO OJT OPPORTUNITIES</p>
 						<h2>Let&apos;s make<br /><em>something matter.</em></h2>
-						<a className="button button-dark" href="mailto:vhaniemorcilla4785@gmail.com">Send me an email <ArrowUpRight /></a>
+						<a className="button button-dark" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vhaniemorcilla4785%40gmail.com" target="_blank" rel="noreferrer">Send me an email <ArrowUpRight /></a>
 					</div>
 					<div className="contact-details">
 						<a href="mailto:vhaniemorcilla4785@gmail.com" className="contact-item"><span className="contact-label">EMAIL</span><span>vhaniemorcilla4785@gmail.com</span><ArrowUpRight /></a>
