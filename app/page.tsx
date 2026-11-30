@@ -281,28 +281,48 @@ function SocialLinks({ variant }: { variant: "portfolio" | "recruiter" }) {
 }
 
 function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
-	const [draftUrl, setDraftUrl] = useState("");
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-	function openEmailDraft(event: FormEvent<HTMLFormElement>) {
+	async function sendMessage(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		const formData = new FormData(event.currentTarget);
-		const name = String(formData.get("name") ?? "").trim();
-		const email = String(formData.get("email") ?? "").trim();
-		const message = String(formData.get("message") ?? "").trim();
-		const composeUrl = new URL("https://mail.google.com/mail/");
-		composeUrl.searchParams.set("view", "cm");
-		composeUrl.searchParams.set("fs", "1");
-		composeUrl.searchParams.set("to", "vhaniemorcilla4785@gmail.com");
-		composeUrl.searchParams.set("su", `Portfolio message from ${name}`);
-		composeUrl.searchParams.set("body", `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-		const url = composeUrl.toString();
-		const draftWindow = window.open(url, "_blank");
-		if (draftWindow) draftWindow.opener = null;
-		setDraftUrl(url);
+		const form = event.currentTarget;
+		const formData = new FormData(form);
+
+		setIsSubmitting(true);
+		setFeedback(null);
+
+		try {
+			const response = await fetch("/api/contact", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					name: String(formData.get("name") ?? ""),
+					email: String(formData.get("email") ?? ""),
+					message: String(formData.get("message") ?? ""),
+					website: String(formData.get("website") ?? ""),
+				}),
+			});
+			const result = await response.json().catch(() => null) as { message?: string; error?: string } | null;
+
+			if (!response.ok) {
+				throw new Error(result?.error ?? "Your message could not be sent. Please try again.");
+			}
+
+			setFeedback({ type: "success", message: result?.message ?? "Your message has been sent successfully." });
+			form.reset();
+		} catch (error) {
+			setFeedback({
+				type: "error",
+				message: error instanceof Error ? error.message : "Something went wrong. Please try again.",
+			});
+		} finally {
+			setIsSubmitting(false);
+		}
 	}
 
 	return (
-		<form className={`contact-form contact-form-${variant}`} onSubmit={openEmailDraft}>
+		<form className={`contact-form contact-form-${variant}`} onSubmit={sendMessage}>
 			<div className="contact-form-fields">
 				<label>
 					<span>Name</span>
@@ -317,14 +337,20 @@ function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 				<span>Message</span>
 				<textarea name="message" placeholder="Tell me about your project or idea" rows={6} maxLength={5000} required />
 			</label>
+			<input className="contact-form-honeypot" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 			<div className="contact-form-actions">
-				<button type="submit" className="contact-form-submit">Send message</button>
-				{draftUrl && <p role="status">Review your message in Gmail and press Send. <a href={draftUrl} target="_blank" rel="noreferrer">Open the draft</a></p>}
+				<button type="submit" className="contact-form-submit" disabled={isSubmitting}>
+					{isSubmitting ? "Sending..." : "Send message"}
+				</button>
+				{feedback && (
+					<p className={`contact-form-feedback is-${feedback.type}`} role={feedback.type === "error" ? "alert" : "status"} aria-live="polite">
+						{feedback.message}
+					</p>
+				)}
 			</div>
 		</form>
 	);
 }
-
 function ViewModeSwitcher({ view, onChange }: { view: ViewMode; onChange: (nextView: ViewMode) => void }) {
 	return (
 		<div className="view-mode-switch" role="group" aria-label="Choose a portfolio view">
