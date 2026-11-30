@@ -38,10 +38,10 @@ export async function POST(request: Request) {
 	if (!name || !email || !message) {
 		return NextResponse.json({ error: "Please complete all fields before sending." }, { status: 400 });
 	}
-	if (name.length > 100 || /[\\r\\n]/.test(name)) {
+	if (name.length > 100 || /[\r\n]/.test(name)) {
 		return NextResponse.json({ error: "Please enter a valid name." }, { status: 400 });
 	}
-	if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+	if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 		return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
 	}
 	if (message.length > 5000) {
@@ -58,23 +58,23 @@ export async function POST(request: Request) {
 
 	const safeName = escapeHtml(name);
 	const safeEmail = escapeHtml(email);
-	const safeMessage = escapeHtml(message).replace(/\\r?\\n/g, "<br />");
-	const subjectName = name.replace(/[\\r\\n]+/g, " ").slice(0, 100);
+	const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br />");
+	const subjectName = name.replace(/[\r\n]+/g, " ").slice(0, 100);
 
 	try {
 		const resendResponse = await fetch("https://api.resend.com/emails", {
 			method: "POST",
 			headers: {
-				Authorization: `Bearer ${apiKey}`,
+				Authorization: "Bearer " + apiKey,
 				"Content-Type": "application/json",
 			},
 			body: JSON.stringify({
 				from: SENDER_EMAIL,
 				to: [RECIPIENT_EMAIL],
 				reply_to: email,
-				subject: `Portfolio message from ${subjectName}`,
-				text: `Name: ${name}\\nEmail: ${email}\\n\\nMessage:\\n${message}`,
-				html: `<h2>New portfolio message</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
+				subject: "Portfolio message from " + subjectName,
+				text: ["Name: " + name, "Email: " + email, "", "Message:", message].join("\n"),
+				html: "<h2>New portfolio message</h2><p><strong>Name:</strong> " + safeName + "</p><p><strong>Email:</strong> " + safeEmail + "</p><p><strong>Message:</strong></p><p>" + safeMessage + "</p>",
 			}),
 			cache: "no-store",
 		});
