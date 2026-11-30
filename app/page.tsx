@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { caseStudyProjects } from "./case-studies/projects";
+import { useThemePreference, type ThemePreference } from "./theme-preference";
 
 const skillGroups = [
 	{
@@ -119,7 +120,6 @@ const navItems = [
 ];
 
 type ViewMode = "recruiter" | "portfolio";
-type ThemeMode = "light" | "dark";
 
 function ArrowUpRight() {
 	return (
@@ -228,23 +228,21 @@ function PortfolioViewIcon() {
 	);
 }
 
-function ThemeToggle({ theme, onToggle }: { theme: ThemeMode; onToggle: () => void }) {
+function ThemeToggle({ preference, onChange }: { preference: ThemePreference; onChange: (nextPreference: ThemePreference) => void }) {
 	return (
-		<button
-			type="button"
-			className="theme-toggle"
-			aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-			aria-pressed={theme === "dark"}
-			title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-			onClick={onToggle}
-		>
-			{theme === "light" ? (
-				<svg aria-hidden="true" viewBox="0 0 20 20" className="theme-toggle-icon"><path d="M16.4 12.6A7 7 0 0 1 7.4 3.6 7 7 0 1 0 16.4 12.6Z" /></svg>
-			) : (
-				<svg aria-hidden="true" viewBox="0 0 20 20" className="theme-toggle-icon"><circle cx="10" cy="10" r="3.5" /><path d="M10 1.8v2m0 12.4v2M1.8 10h2m12.4 0h2m-14-5.8 1.4 1.4m8.8 8.8 1.4 1.4m0-11.6-1.4 1.4m-8.8 8.8-1.4 1.4" /></svg>
-			)}
-			<span>{theme === "light" ? "Dark" : "Light"}</span>
-		</button>
+		<div className="theme-toggle theme-preference-switch" role="group" aria-label="Color theme">
+			{(["light", "dark", "system"] as const).map((option) => (
+				<button
+					key={option}
+					type="button"
+					className={`theme-preference-option${preference === option ? " is-active" : ""}`}
+					aria-pressed={preference === option}
+					onClick={() => onChange(option)}
+				>
+					{option[0].toUpperCase() + option.slice(1)}
+				</button>
+			))}
+		</div>
 	);
 }
 
@@ -309,12 +307,8 @@ function ViewModeSwitcher({ view, onChange }: { view: ViewMode; onChange: (nextV
 
 export default function Home() {
 	const [view, setView] = useState<ViewMode>("portfolio");
-	const [theme, setTheme] = useState<ThemeMode>("light");
+	const [themePreference, changeThemePreference, theme] = useThemePreference();
 	const [showBackToTop, setShowBackToTop] = useState(false);
-	useEffect(() => {
-		const savedTheme = window.localStorage.getItem("portfolio-theme");
-		if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-	}, []);
 	useEffect(() => {
 		const updateBackToTopVisibility = () => {
 			const { scrollHeight } = document.documentElement;
@@ -329,11 +323,6 @@ export default function Home() {
 		};
 	}, []);
 
-	const toggleTheme = () => {
-		const nextTheme = theme === "light" ? "dark" : "light";
-		window.localStorage.setItem("portfolio-theme", nextTheme);
-		setTheme(nextTheme);
-	};
 	const changeView = (nextView: ViewMode) => {
 		setView(nextView);
 		window.scrollTo(0, 0);
@@ -345,16 +334,16 @@ export default function Home() {
 
 			<div key={view} className={`view-stage view-stage-${view}`}>
 				{view === "recruiter" ? (
-					<RecruiterView view={view} onChangeView={changeView} onShowPortfolio={() => changeView("portfolio")} theme={theme} onToggleTheme={toggleTheme} showBackToTop={showBackToTop} />
+					<RecruiterView view={view} onChangeView={changeView} onShowPortfolio={() => changeView("portfolio")} themePreference={themePreference} onChangeTheme={changeThemePreference} showBackToTop={showBackToTop} />
 				) : (
-					<PortfolioView view={view} onChangeView={changeView} theme={theme} onToggleTheme={toggleTheme} showBackToTop={showBackToTop} />
+					<PortfolioView view={view} onChangeView={changeView} themePreference={themePreference} onChangeTheme={changeThemePreference} showBackToTop={showBackToTop} />
 				)}
 			</div>
 		</main>
 	);
 }
 
-function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleTheme, showBackToTop }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; onShowPortfolio: () => void; theme: ThemeMode; onToggleTheme: () => void; showBackToTop: boolean }) {
+function RecruiterView({ view, onChangeView, onShowPortfolio, themePreference, onChangeTheme, showBackToTop }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; onShowPortfolio: () => void; themePreference: ThemePreference; onChangeTheme: (nextPreference: ThemePreference) => void; showBackToTop: boolean }) {
 	return (
 		<div className="recruiter-view">
 			<header className="recruiter-header">
@@ -377,7 +366,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 						<a href="#recruiter-projects">All Projects</a>
 						<a href="#recruiter-education">Education</a>
 						<a href="#recruiter-contact">Contact</a>
-						<ThemeToggle theme={theme} onToggle={onToggleTheme} />
+						<ThemeToggle preference={themePreference} onChange={onChangeTheme} />
 						<div className="mobile-menu-actions">
 							<a className="header-cta" href="#recruiter-contact">Let&apos;s talk <ArrowUpRight /></a>
 							<ViewModeSwitcher view={view} onChange={onChangeView} />
@@ -387,7 +376,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 				<div className="header-actions">
 					<ViewModeSwitcher view={view} onChange={onChangeView} />
 					<a className="header-cta" href="#recruiter-contact">Let&apos;s talk <ArrowUpRight /></a>
-					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
+					<ThemeToggle preference={themePreference} onChange={onChangeTheme} />
 				</div>
 			</header>
 
@@ -502,7 +491,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 	);
 }
 
-function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; theme: ThemeMode; onToggleTheme: () => void; showBackToTop: boolean }) {
+function PortfolioView({ view, onChangeView, themePreference, onChangeTheme, showBackToTop }: { view: ViewMode; onChangeView: (nextView: ViewMode) => void; themePreference: ThemePreference; onChangeTheme: (nextPreference: ThemePreference) => void; showBackToTop: boolean }) {
 	return (
 		<div className="portfolio-view">
 			<header className="site-header">
@@ -522,7 +511,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 				<div className="header-actions">
 					<ViewModeSwitcher view={view} onChange={onChangeView} />
 					<a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight /></a>
-					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
+					<ThemeToggle preference={themePreference} onChange={onChangeTheme} />
 				</div>
 
 				<details className="mobile-menu">
@@ -536,7 +525,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 								{item.label}
 							</a>
 						))}
-						<ThemeToggle theme={theme} onToggle={onToggleTheme} />
+						<ThemeToggle preference={themePreference} onChange={onChangeTheme} />
 						<div className="mobile-menu-actions">
 							<a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight /></a>
 							<ViewModeSwitcher view={view} onChange={onChangeView} />
