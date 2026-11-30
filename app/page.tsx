@@ -386,8 +386,8 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, theme, onToggleThe
 				</details>
 				<div className="header-actions">
 					<ViewModeSwitcher view={view} onChange={onChangeView} />
-					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
 					<a className="header-cta" href="#recruiter-contact">Let&apos;s talk <ArrowUpRight /></a>
+					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
 				</div>
 			</header>
 
@@ -521,8 +521,8 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 
 				<div className="header-actions">
 					<ViewModeSwitcher view={view} onChange={onChangeView} />
-					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
 					<a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight /></a>
+					<ThemeToggle theme={theme} onToggle={onToggleTheme} />
 				</div>
 
 				<details className="mobile-menu">
