@@ -2139,6 +2139,20 @@ button:focus-visible {
 .case-study-page[data-theme="dark"] .case-study-screenshot-grid figcaption { color: #b7c3b8; }
 
 /* Contact forms collect the sender details and prepare a complete email draft. */
+.contact-form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-form-submit:disabled { opacity: .62; cursor: wait; }
+.contact-form-actions .contact-form-feedback.is-success { color: #27633f; }
+.contact-form-actions .contact-form-feedback.is-error { color: #a42c2c; }
+
 .contact-form {
   width: min(100%, 700px);
   display: grid;
