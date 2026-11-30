@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import CaseStudyViewMode from "../view-mode";
+import CaseStudyThemeToggle from "../theme-toggle";
 import { caseStudyProjects, getCaseStudyProject } from "../projects";
 
 export function generateStaticParams() {
@@ -16,7 +17,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 		<main className="case-study-page">
 			<header className="case-study-header">
 				<a className="case-study-home" href={project.portfolioHref}>← All projects</a>
-				<a className="case-study-brand" href="/">JM <span>Jhoverne Morcilla</span></a>
+				<div className="case-study-header-meta">
+					<a className="case-study-brand" href="/">JM <span>Jhoverne Morcilla</span></a>
+					<CaseStudyThemeToggle />
+				</div>
 			</header>
 
 			<CaseStudyViewMode>
