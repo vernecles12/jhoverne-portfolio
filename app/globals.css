@@ -2044,7 +2044,6 @@ button:focus-visible {
   gap: 8px;
   margin-bottom: 18px;
 }
-.case-study-device-controls { display: inline-flex; gap: 5px; }
 .case-study-view-controls button {
   min-height: 39px;
   display: inline-flex;
@@ -2080,21 +2079,6 @@ button:focus-visible {
 .case-study-brand { display: flex; align-items: center; gap: 9px; font: 700 13px var(--mono); }
 .case-study-brand span { color: #65716c; font: 11px var(--sans); }
 .case-study-content { width: 100%; margin: 0 auto; }
-.case-study-view-frame.is-mobile-view .case-study-content {
-  width: min(390px, 100%);
-  padding: 26px 16px 34px;
-  border: 8px solid #14251f;
-  border-radius: 30px;
-  background: #f3f3ed;
-  box-shadow: 0 16px 40px rgba(16, 27, 24, .16);
-}
-.case-study-view-frame.is-mobile-view .case-study-content > h1 { font-size: clamp(36px, 9vw, 48px); }
-.case-study-view-frame.is-mobile-view .case-study-intro { font-size: 14px; }
-.case-study-view-frame.is-mobile-view .case-study-facts,
-.case-study-view-frame.is-mobile-view .case-study-narrative { grid-template-columns: 1fr; gap: 16px; }
-.case-study-view-frame.is-mobile-view .case-study-stack { grid-template-columns: 1fr; gap: 17px; }
-.case-study-view-frame.is-mobile-view .case-study-data-note { grid-column: 1; }
-.case-study-view-frame.is-mobile-view .case-study-screenshot-grid { grid-template-columns: 1fr; gap: 11px; }
 .case-study-eyebrow { margin: 0 0 13px; color: #74806f; font: 10px var(--mono); letter-spacing: 1.15px; text-transform: uppercase; }
 .case-study-content > h1 { margin: 0; font: 600 clamp(43px, 8vw, 84px)/.98 var(--display); letter-spacing: -.055em; }
 .case-study-intro { max-width: 680px; margin: 24px 0 0; color: #59665e; font-size: 17px; line-height: 1.75; }
