@@ -2064,6 +2064,9 @@ button:focus-visible {
 .case-study-view-controls svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .case-study-view-controls .case-study-theme-toggle { min-width: 42px; }
 .case-study-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   width: min(1120px, 100%);
   min-height: 76px;
   display: flex;
@@ -2071,6 +2074,7 @@ button:focus-visible {
   justify-content: space-between;
   gap: 18px;
   margin: 0 auto;
+  background: #f3f3ed;
   border-bottom: 1px solid rgba(16, 27, 24, .15);
   font-size: 12px;
 }
@@ -2125,6 +2129,7 @@ button:focus-visible {
 .case-study-page[data-theme="dark"] .case-study-view-controls .case-study-theme-toggle { background: #273424; color: #e8f1d8; }
 .case-study-page[data-theme="dark"] .case-study-facts,
 .case-study-page[data-theme="dark"] .case-study-stack { border-color: rgba(232, 239, 233, .2); }
+.case-study-page[data-theme="dark"] .case-study-header { background: #111813; border-bottom-color: rgba(232, 239, 233, .2); }
 .case-study-page[data-theme="dark"] .case-study-facts span,
 .case-study-page[data-theme="dark"] .case-study-eyebrow { color: #bfd092; }
 .case-study-page[data-theme="dark"] .case-study-primary { background: #d7fb68; color: #101b18; }
