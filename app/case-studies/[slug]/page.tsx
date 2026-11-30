@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import CaseStudyViewMode from "../view-mode";
 import { caseStudyProjects, getCaseStudyProject } from "../projects";
 
 export function generateStaticParams() {
@@ -18,6 +19,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 				<a className="case-study-brand" href="/">JM <span>Jhoverne Morcilla</span></a>
 			</header>
 
+			<CaseStudyViewMode>
 			<article className="case-study-content">
 				<p className="case-study-eyebrow">{project.kind}</p>
 				<h1>{project.title}</h1>
@@ -82,6 +84,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 					</section>
 				)}
 			</article>
+			</CaseStudyViewMode>
 		</main>
 	);
 }

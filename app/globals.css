@@ -1037,6 +1037,19 @@ button:focus-visible {
 }
 .site-header { background: rgba(243, 243, 237, .94); }
 .recruiter-header { background: rgba(243, 243, 237, .96); }
+.site-header,
+.recruiter-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.site-header .brand,
+.recruiter-header .brand { justify-self: start; }
+.site-header .desktop-nav,
+.recruiter-header .recruiter-nav { justify-self: center; margin-left: 0; }
+.site-header .header-actions,
+.recruiter-header .header-actions { justify-self: end; gap: 8px; }
+.header-actions .theme-toggle { width: 42px; min-width: 42px; height: 42px; padding: 0; }
+.header-actions .theme-toggle > span { display: none; }
 .site-header:hover,
 .recruiter-header:hover {
   box-shadow: 0 8px 25px rgba(16, 27, 24, .08);
@@ -1132,12 +1145,12 @@ button:focus-visible {
   box-shadow: 0 5px 16px rgba(16, 27, 24, .14);
 }
 .header-cta:active { background: #30483a; border-color: #8ba83e; color: #d7fb68; transform: scale(.98); }
-.site-header .desktop-nav { gap: 22px; margin-left: 24px; }
+.site-header .desktop-nav { gap: 22px; }
 .recruiter-nav {
   display: flex;
   align-items: center;
   gap: 19px;
-  margin-left: auto;
+  margin-left: 0;
 }
 .recruiter-nav a {
   color: #59635e;
@@ -1203,6 +1216,8 @@ button:focus-visible {
   .recruiter-header { padding-left: 4%; padding-right: 4%; gap: 12px; }
 }
 @media (max-width: 900px) {
+  .site-header,
+  .recruiter-header { display: flex; justify-content: space-between; }
   .site-header { padding-left: 4%; padding-right: 4%; }
   .site-header .desktop-nav,
   .site-header .header-actions,
@@ -2020,6 +2035,31 @@ button:focus-visible {
 .flowers-bloom-screenshots figcaption { padding: 11px 13px; color: #526158; font: 10px var(--mono); letter-spacing: .55px; }
 
 .case-study-page { min-height: 100vh; padding: 0 28px 90px; background: #f3f3ed; color: #101b18; }
+.case-study-view-frame { width: min(980px, 100%); margin: 36px auto 0; }
+.case-study-view-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+.case-study-view-controls button {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid rgba(16, 27, 24, .22);
+  border-radius: 999px;
+  background: #f3f3ed;
+  color: #39463d;
+  cursor: pointer;
+  font: 600 11px var(--sans);
+}
+.case-study-view-controls button:hover,
+.case-study-view-controls button.is-active { border-color: #718b4e; background: #e4ead8; color: #14251f; }
+.case-study-view-controls button:focus-visible { outline: 3px solid #85a92e; outline-offset: 3px; }
+.case-study-view-controls svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .case-study-header {
   width: min(1120px, 100%);
   min-height: 76px;
@@ -2035,7 +2075,22 @@ button:focus-visible {
 .case-study-home:hover { color: #202f26; }
 .case-study-brand { display: flex; align-items: center; gap: 9px; font: 700 13px var(--mono); }
 .case-study-brand span { color: #65716c; font: 11px var(--sans); }
-.case-study-content { width: min(980px, 100%); margin: 74px auto 0; }
+.case-study-content { width: 100%; margin: 0 auto; }
+.case-study-view-frame.is-mobile-view .case-study-content {
+  width: min(390px, 100%);
+  padding: 26px 16px 34px;
+  border: 8px solid #14251f;
+  border-radius: 30px;
+  background: #f3f3ed;
+  box-shadow: 0 16px 40px rgba(16, 27, 24, .16);
+}
+.case-study-view-frame.is-mobile-view .case-study-content > h1 { font-size: clamp(36px, 9vw, 48px); }
+.case-study-view-frame.is-mobile-view .case-study-intro { font-size: 14px; }
+.case-study-view-frame.is-mobile-view .case-study-facts,
+.case-study-view-frame.is-mobile-view .case-study-narrative { grid-template-columns: 1fr; gap: 16px; }
+.case-study-view-frame.is-mobile-view .case-study-stack { grid-template-columns: 1fr; gap: 17px; }
+.case-study-view-frame.is-mobile-view .case-study-data-note { grid-column: 1; }
+.case-study-view-frame.is-mobile-view .case-study-screenshot-grid { grid-template-columns: 1fr; gap: 11px; }
 .case-study-eyebrow { margin: 0 0 13px; color: #74806f; font: 10px var(--mono); letter-spacing: 1.15px; text-transform: uppercase; }
 .case-study-content > h1 { margin: 0; font: 600 clamp(43px, 8vw, 84px)/.98 var(--display); letter-spacing: -.055em; }
 .case-study-intro { max-width: 680px; margin: 24px 0 0; color: #59665e; font-size: 17px; line-height: 1.75; }
@@ -2071,7 +2126,7 @@ button:focus-visible {
   .case-study-page { padding: 0 18px 60px; }
   .case-study-header { min-height: 65px; }
   .case-study-brand span { display: none; }
-  .case-study-content { margin-top: 48px; }
+  .case-study-content { margin-top: 0; }
   .case-study-intro { font-size: 15px; }
   .case-study-facts, .case-study-narrative { grid-template-columns: 1fr; gap: 17px; }
   .case-study-facts { margin-top: 37px; }
