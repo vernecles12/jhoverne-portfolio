@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import CaseStudyViewMode from "../view-mode";
 import CaseStudyThemeToggle from "../theme-toggle";
 import { caseStudyProjects, getCaseStudyProject } from "../projects";
@@ -78,7 +79,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 						<div className="case-study-screenshot-grid">
 							{project.screenshots.map((screenshot) => (
 								<figure key={screenshot.src}>
-									<img src={screenshot.src} alt={screenshot.alt} width="1600" height="1200" />
+								<Image src={screenshot.src} alt={screenshot.alt} width={1600} height={1200} sizes="(max-width: 760px) 100vw, 33vw" />
 									<figcaption>{screenshot.label}</figcaption>
 								</figure>
 							))}

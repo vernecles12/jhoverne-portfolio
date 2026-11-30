@@ -49,16 +49,6 @@ This repository includes workspace settings for Git auto-fetch and the VS Code m
 For an existing local clone, confirm that `origin` points to this repository with `git remote -v`. Workspace settings enable automatic remote fetching and the three-way merge editor; they do not change GitHub permissions or bypass conflicts.
 
 
-## Contact form (Resend)
+## Contact form
 
-The **Send message** form uses the server-side `/api/contact` route. It sends to `vhaniemorcilla4785@gmail.com` and sets the visitor's email as the reply-to address. The Resend API key is server-only.
-
-1. Install [Resend from the Vercel Marketplace](https://vercel.com/marketplace/resend) for the `Jhoverne` team and the `jhoverne-portfolio` project. The integration provisions `RESEND_API_KEY` in the selected project's Vercel environment.
-2. Connect `jhoverneportfolio.com` during the Resend setup and authorize the integration.
-3. Wait for the domain to show **Verified** in Resend before sending production mail.
-4. Pull the environment into your local development environment with `vercel link` (select `jhoverne-portfolio`) and `vercel env pull .env.local`.
-5. Redeploy after the Marketplace integration has added the environment variable.
-
-Important: Vercel currently has `jhoverneportfolio.com` added as a domain/zone, but its domain record reports `boughtAt: null` and no active nameserver delegation. The Marketplace Resend guide lists a Vercel-purchased domain as a prerequisite. If the Marketplace flow does not allow this domain, stop rather than purchasing or transferring it without reviewing the cost and ownership implications. The domain also needs to be delegated to Vercel's assigned nameservers before Vercel-hosted DNS changes are publicly authoritative.
-
-See [RESEND_SETUP.md](./RESEND_SETUP.md) for the current DNS records and exact remaining steps. Never commit the real API key or put it in a `NEXT_PUBLIC_*` variable.
+The **Send message** form opens a prefilled Gmail compose draft addressed to `vhaniemorcilla4785@gmail.com`. It includes the visitor's name, email address, and message. The visitor reviews the draft and presses **Send** in Gmail.

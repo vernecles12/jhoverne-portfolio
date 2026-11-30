@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { caseStudyProjects } from "./case-studies/projects";
 import { useThemePreference, type ThemePreference } from "./theme-preference";
 
@@ -181,12 +182,12 @@ function ProjectDirectory({ id, variant }: { id: string; variant: "portfolio" | 
 				{projects.map((project) => (
 					<article className="project-directory-card" key={project.slug}>
 						<div className="project-directory-image-wrap">
-							<img
+							<Image
 								src={project.screenshots?.[0]?.src ?? "/profile.jpg"}
 								alt={project.screenshots?.[0]?.alt ?? project.title + " project preview"}
-								width="1600"
-								height="1200"
-								loading="lazy"
+								width={1600}
+								height={1200}
+								sizes="(max-width: 760px) 100vw, 33vw"
 							/>
 						</div>
 						<div className="project-directory-copy">
@@ -295,7 +296,12 @@ function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 		composeUrl.searchParams.set("su", `Portfolio message from ${name}`);
 		composeUrl.searchParams.set("body", `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
 
-		window.location.assign(composeUrl.toString());
+		const gmailTab = window.open(composeUrl.toString(), "_blank");
+		if (gmailTab) {
+			gmailTab.opener = null;
+		} else {
+			window.location.assign(composeUrl.toString());
+		}
 	}
 
 	return (
@@ -496,7 +502,7 @@ function RecruiterView({ view, onChangeView, onShowPortfolio, themePreference, o
 						<strong>September 2023 – 2027</strong>
 					</article>
 					<article className="recruiter-certificate-card">
-						<img src="/javascript%20cert.png" alt="Introduction to JavaScript course certificate" />
+						<Image src="/javascript%20cert.png" alt="Introduction to JavaScript course certificate" width={1754} height={1238} sizes="(max-width: 760px) 100vw, 50vw" />
 						<div><span>SOLOLEARN / 20 JUNE 2024</span><h3>Introduction to JavaScript</h3></div>
 					</article>
 				</div>
@@ -628,13 +634,13 @@ function PortfolioView({ view, onChangeView, themePreference, onChangeTheme, sho
 							<span>PERSONAL PORTFOLIO</span>
 							<span>2026</span>
 						</div>
-						<img
+						<Image
 							className="portrait"
 							src="/jhoverne-portrait.jpg"
-							width="330"
-							height="275"
-							loading="eager"
-							fetchPriority="high"
+							width={2048}
+							height={2731}
+							preload
+							sizes="(max-width: 760px) 70vw, 330px"
 							draggable="false"
 							alt="Jhoverne Morcilla"
 						/>
@@ -770,7 +776,7 @@ function PortfolioView({ view, onChangeView, themePreference, onChangeTheme, sho
 						<p>Professional learning and completed courses that strengthen my software-development foundation.</p>
 					</div>
 					<article className="certificate-card">
-						<img src="/javascript%20cert.png" alt="JavaScript course certificate" />
+						<Image src="/javascript%20cert.png" alt="JavaScript course certificate" width={1754} height={1238} sizes="(max-width: 760px) 100vw, 680px" />
 						<div className="certificate-caption">
 							<span>COURSE CERTIFICATE</span>
 							<h3>Introduction to JavaScript</h3>
