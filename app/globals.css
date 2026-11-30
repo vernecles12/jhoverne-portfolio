@@ -50,25 +50,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #85a92e; outline-off
 .desktop-nav a { font-size: 12px; color: #59635e; transition: color .2s; }
 .desktop-nav a:hover { color: var(--ink); }
 .theme-toggle {
-  min-height: 36px;
+  min-height: 40px;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 0 10px;
-  border: 1px solid rgba(120, 140, 96, .48);
+  padding: 0 13px;
+  border: 1px solid #71825d;
   border-radius: 999px;
-  background: transparent;
-  color: #465448;
+  background: #e8ecdf;
+  color: #14251f;
   cursor: pointer;
-  font: 600 10px var(--sans);
+  font: 700 12px var(--sans);
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 .theme-toggle:hover { border-color: #8ba83e; background: rgba(215, 251, 104, .16); color: var(--ink); }
 .theme-toggle-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .mobile-menu > nav .theme-toggle,
-.recruiter-mobile-menu > nav .theme-toggle { align-self: flex-start; margin: 8px 0 2px; }
+.recruiter-mobile-menu > nav .theme-toggle { align-self: flex-start; min-width: 88px; min-height: 42px; margin: 8px 0 2px; }
 .header-cta { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--ink); padding: 7px 0; }
 .arrow-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 a:hover .arrow-icon { transform: translate(2px, -2px); }
@@ -1694,7 +1694,7 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .recruiter-nav a:hover { color: var(--lime); }
 .site-shell[data-theme="dark"] .header-cta { border-color: rgba(232, 239, 233, .38); }
 .site-shell[data-theme="dark"] .header-cta:hover { background: var(--lime); border-color: var(--lime); color: #101b18; }
-.site-shell[data-theme="dark"] .theme-toggle { color: var(--theme-text); border-color: rgba(215, 251, 104, .48); }
+.site-shell[data-theme="dark"] .theme-toggle { color: var(--theme-text); border-color: rgba(215, 251, 104, .7); background: #202b24; }
 .site-shell[data-theme="dark"] .theme-toggle:hover { color: var(--lime); background: rgba(215, 251, 104, .1); }
 .site-shell[data-theme="dark"] .view-mode-bar { background: #171f1a; border-color: var(--line); }
 .site-shell[data-theme="dark"] .view-mode-caption { color: var(--theme-muted); }
@@ -1714,7 +1714,7 @@ button:focus-visible {
 .site-shell[data-theme="dark"] .mobile-menu > nav a,
 .site-shell[data-theme="dark"] .recruiter-mobile-menu > nav a { color: var(--theme-text); border-color: rgba(232, 239, 233, .12); }
 .site-shell[data-theme="dark"] .mobile-menu > nav .theme-toggle,
-.site-shell[data-theme="dark"] .recruiter-mobile-menu > nav .theme-toggle { color: var(--theme-text); border-color: rgba(215, 251, 104, .4); }
+.site-shell[data-theme="dark"] .recruiter-mobile-menu > nav .theme-toggle { color: var(--theme-text); border-color: rgba(215, 251, 104, .7); background: #202b24; }
 
 /* Portfolio copy and surfaces outside of the embedded design previews. */
 .site-shell[data-theme="dark"] .intro-copy p,
