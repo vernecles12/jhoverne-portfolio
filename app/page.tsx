@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { caseStudyProjects } from "./case-studies/projects";
@@ -586,7 +586,12 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 					<div className="orbit orbit-one" />
 					<div className="orbit orbit-two" />
 					<div className="orbit orbit-three" />
-					<div className="art-cross cross-one">✳</div>
+					<div className="art-cross cross-one" aria-hidden="true">
+						<svg viewBox="0 0 32 32" focusable="false">
+							<path d="M16 2.5 19.1 12.9 29.5 16l-10.4 3.1L16 29.5l-3.1-10.4L2.5 16l10.4-3.1L16 2.5Z" />
+							<path d="m24 20 1.3 3.7L29 25l-3.7 1.3L24 30l-1.3-3.7L19 25l3.7-1.3L24 20Z" />
+						</svg>
+					</div>
 					<div className="art-cross cross-two">+</div>
 					<div className="art-card">
 						<div className="art-card-top">
@@ -605,7 +610,12 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 						/>
 						<div className="art-card-bottom">
 							<span>IT STUDENT</span>
-							<span>LEARN • BUILD • GROW ↗</span>
+							<span className="art-card-motto">
+								LEARN <span aria-hidden="true">·</span> BUILD <span aria-hidden="true">·</span> GROW
+								<svg aria-hidden="true" viewBox="0 0 20 20" className="art-motto-arrow" focusable="false">
+									<path d="M5 15 15 5M6 5h9v9" />
+								</svg>
+							</span>
 						</div>
 					</div>
 					<div className="floating-chip chip-one">&lt;code /&gt;</div>

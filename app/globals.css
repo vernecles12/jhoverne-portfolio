@@ -122,8 +122,11 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 .orbit-two { width: 480px; height: 250px; transform: rotate(56deg); }
 .orbit-three { width: 340px; height: 400px; transform: rotate(19deg); border-color: rgba(255,255,255,.14); }
 .art-cross { position: absolute; color: var(--lime); font-size: 31px; z-index: 3; }
+.art-cross svg { display: block; width: 32px; height: 32px; fill: currentColor; }
 .cross-one { top: 40px; right: 48px; }
 .cross-two { bottom: 58px; left: 42px; font: 34px var(--mono); }
+.art-card-motto { display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px; white-space: nowrap; }
+.art-motto-arrow { display: block; width: 11px; height: 11px; flex: 0 0 11px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .floating-chip { position: absolute; z-index: 4; background: #f6f7ef; color: var(--ink); padding: 11px 14px; font: 10px var(--mono); box-shadow: 0 8px 25px rgba(0,0,0,.14); }
 .chip-one { left: 6%; top: 22%; transform: rotate(-7deg); }
 .chip-two { right: 4%; bottom: 23%; transform: rotate(5deg); }
