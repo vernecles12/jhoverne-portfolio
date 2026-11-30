@@ -320,8 +320,11 @@ function ContactForm({ variant }: { variant: "portfolio" | "recruiter" }) {
 				<span>Message</span>
 				<textarea name="message" placeholder="Tell me about your project or idea" rows={6} maxLength={5000} required />
 			</label>
+			<p id={`contact-form-help-${variant}`} className="contact-form-assistive-text">
+				Opens a Gmail draft addressed to vhaniemorcilla4785@gmail.com with your name, email, and message. Review the draft and press Send in Gmail.
+			</p>
 			<div className="contact-form-actions">
-				<button type="submit" className="contact-form-submit">Send message</button>
+				<button type="submit" className="contact-form-submit" aria-describedby={`contact-form-help-${variant}`}>Send message</button>
 			</div>
 		</form>
 	);
