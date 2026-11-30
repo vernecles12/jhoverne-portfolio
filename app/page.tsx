@@ -9,44 +9,51 @@ const skillGroups = [
 		title: "Web development",
 		description: "Core front-end technologies for building and styling web experiences.",
 		tags: ["HTML", "CSS", "JavaScript"],
-		symbol: "{ }",
 	},
 	{
 		number: "02",
 		title: "Programming & databases",
 		description: "Programming languages and database fundamentals used in coursework and projects.",
 		tags: ["PHP", "MySQL", "Python"],
-		symbol: "01",
 	},
 	{
 		number: "03",
 		title: "Design & content tools",
 		description: "Interface design and content management tools used in personal projects.",
 		tags: ["Figma", "WordPress"],
-		symbol: "✳",
 	},
 	{
 		number: "04",
 		title: "Computer & productivity tools",
 		description: "Productivity software for documents, spreadsheets, and presentations.",
 		tags: ["Word", "Excel", "PowerPoint"],
-		symbol: "⌘",
 	},
 	{
 		number: "05",
 		title: "Tools & platforms",
 		description: "Tools I use to build, collaborate, manage packages, and deploy web projects.",
 		tags: ["Git", "Visual Studio Code", "GitHub", "npm", "Vercel"],
-		symbol: "⌘",
 	},
 	{
 		number: "06",
 		title: "AI workflows & tools",
 		description: "AI coding tools that support research, implementation, and everyday development workflows.",
 		tags: ["Codex", "GitHub Copilot", "Claude Code"],
-		symbol: "✦",
 	},
 ];
+
+function SkillGroupIcon({ number }: { number: string }) {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24" className="skill-category-icon">
+			{number === "01" && <><path d="m8 6-5 6 5 6M16 6l5 6-5 6" /><path d="m14 4-4 16" /></>}
+			{number === "02" && <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>}
+			{number === "03" && <><path d="m14 4 6 6-9 10-7 1 1-7z" /><path d="m12 6 6 6M5 18l4 1" /></>}
+			{number === "04" && <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>}
+			{number === "05" && <><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" /></>}
+			{number === "06" && <><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7z" /><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" /></>}
+		</svg>
+	);
+}
 
 function SkillLogo({ name }: { name: string }) {
 	switch (name) {
@@ -666,7 +673,7 @@ function PortfolioView({ view, onChangeView, theme, onToggleTheme, showBackToTop
 							<article className="skill-card" key={group.number}>
 								<div className="skill-card-top">
 									<span>{group.number}</span>
-									<span className="skill-symbol">{group.symbol}</span>
+									<SkillGroupIcon number={group.number} />
 								</div>
 								<h3>{group.title}</h3>
 								<p>{group.description}</p>
