@@ -249,9 +249,9 @@ function ThemeToggle({ preference, onChange }: { preference: ThemePreference; on
 
 const socialProfiles = [
 	{ name: "LinkedIn", href: "https://www.linkedin.com/in/jhoverne-morcilla-8b4588452/" },
-	{ name: "Facebook", href: "https://www.facebook.com/profile.php?id=100091918256307" },
+	{ name: "Facebook", href: "https://web.facebook.com/profile.php?id=61596867732046" },
 	{ name: "GitHub", href: "https://github.com/vernecles12" },
-	{ name: "Instagram", href: "https://www.instagram.com/define.verne/?hl=en" },
+	{ name: "Instagram", href: "https://www.instagram.com/verne.phppp/" },
 ];
 
 function SocialIcon({ name }: { name: string }) {
